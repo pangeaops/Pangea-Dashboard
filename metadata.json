@@ -1,0 +1,6 @@
+{
+  "name": "Pangea Bocas Operations Academy",
+  "description": "Interactive operations manual, pricing matrix, fleet guide, and CX training portal for Pangea Bocas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
