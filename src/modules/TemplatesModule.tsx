@@ -131,7 +131,7 @@ export const TemplatesModule: React.FC = () => {
               { key: "date", label: "Date", placeholder: "Dec 12" },
               { key: "time", label: "Time", placeholder: "8:45 AM" },
               { key: "orderNumber", label: "Order #", placeholder: "12345" },
-              { key: "rackRate", label: "Rack Rate ($)", placeholder: "203" },
+              { key: "rackRate", label: "Base Rack ($)", placeholder: "1300" },
             ].map((field) => (
               <div key={field.key}>
                 <label className="block text-xs font-semibold text-neutral-700 mb-1">

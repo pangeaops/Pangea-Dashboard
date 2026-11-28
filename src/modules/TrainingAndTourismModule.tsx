@@ -171,7 +171,7 @@ export const TourismModule: React.FC = () => {
     <div className="space-y-8">
       <SectionHeader
         title="Tourism Industry 101"
-        subtitle="Understanding how B2C, B2B, Rack Rates, Net Rates, and FIT vs. Private bookings flow."
+        subtitle="Understanding B2C, B2B, Base Rack Rates, Base Net Rates, and Charter Capacity tiers."
       />
 
       <Surface className="p-6">

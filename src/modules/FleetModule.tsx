@@ -41,7 +41,6 @@ export const FleetModule: React.FC = () => {
       : activeBoat.hourlyRate * billableHours;
   const extraGuestCost = extraGuests * activeBoat.extraPaxPrice;
   const totalEstimate = baseCharterCost + extraGuestCost;
-  const perPersonEstimate = totalEstimate / clampedGuests;
 
   return (
     <div className="space-y-8">
@@ -162,7 +161,7 @@ export const FleetModule: React.FC = () => {
             <KpiTile
               label="Total Estimated Charter"
               value={`$${totalEstimate.toFixed(2)}`}
-              note={`$${perPersonEstimate.toFixed(2)} per guest (${clampedGuests} pax)`}
+              note={`Base ${activeBoat.basePax} pax + ${extraGuests} extra (${clampedGuests} total)`}
               accent
             />
           </div>

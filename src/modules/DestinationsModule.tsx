@@ -1,9 +1,32 @@
 import React, { useMemo, useState } from "react";
-import { Binoculars, Info, Leaf, Search, Waves } from "lucide-react";
+import { Binoculars, Clock, Info, Leaf, Search, Waves } from "lucide-react";
 import { DESTINATIONS, Destination } from "../data/pangeaData";
 import { SectionHeader, Surface } from "../components/ui/Primitives";
 
 type ZoneFilter = "All" | Destination["zone"];
+
+const REWIND_HALF_DAY_ROUTES = [
+  {
+    name: "Zapatilla Tour",
+    stops: "Hollywood Starfish + Crawl Cay",
+    note: "Snorkeling, starfish shallows & calm reef channel",
+  },
+  {
+    name: "Bocas Explorer",
+    stops: "Starfish Beach + Bird Island",
+    note: "Leeward lagoon swim & red-billed tropicbird cliffs",
+  },
+  {
+    name: "Bocas Seafari",
+    stops: "Sloths + Snorkeling + Red Frog",
+    note: "Mangrove wildlife, coral reef & Bastimentos beach time",
+  },
+  {
+    name: "Basti Town Tour",
+    stops: "Old Bank + Snorkel Hospital Point + Red Frog",
+    note: "Afro-Caribbean culture, calypso music, coral walls & beach",
+  },
+];
 
 export const DestinationsModule: React.FC = () => {
   const [zone, setZone] = useState<ZoneFilter>("All");
@@ -16,6 +39,8 @@ export const DestinationsModule: React.FC = () => {
     "Remote Reserve",
     "Open Ocean",
     "Jungle & Surf",
+    "Rainforest & Culture",
+    "Wetlands & Sanctuary",
   ];
 
   const filtered = useMemo(() => {
@@ -26,6 +51,7 @@ export const DestinationsModule: React.FC = () => {
         !q ||
         d.name.toLowerCase().includes(q) ||
         d.desc.toLowerCase().includes(q) ||
+        d.highlights.some((h) => h.toLowerCase().includes(q)) ||
         d.fauna.some((f) => f.name.toLowerCase().includes(q) || f.detail.toLowerCase().includes(q));
       return zoneOk && qOk;
     });
@@ -34,18 +60,50 @@ export const DestinationsModule: React.FC = () => {
   return (
     <div className="space-y-6">
       <SectionHeader
-        title="Destination Knowledge"
-        subtitle="Ecosystems, wildlife rules, and guest talking points across the Bocas del Toro archipelago."
+        title="Destination Knowledge & Half-Day Routes"
+        subtitle="Ecosystems, rainforest preserves, wildlife rules, and the Rewind Bocas half-day route guide."
       />
 
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      {/* Rewind Bocas Half-Day Quick Reference */}
+      <Surface className="p-6 bg-neutral-50">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-neutral-200 mb-4">
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9c6600]">
+              <Clock className="w-3.5 h-3.5" />
+              Rewind Bocas · Half-Day Series
+            </span>
+            <h3 className="text-xl font-bold text-[#1a1a1a] mt-0.5">
+              Fast & Convenient Half-Day Routes (9:00 AM – 2:00 PM)
+            </h3>
+          </div>
+          <span className="font-mono text-sm font-bold text-[#1a1a1a] bg-[#ffb519] px-3 py-1.5 rounded-lg shrink-0">
+            Base Rate $1,300 · Up to 6 Pax
+          </span>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {REWIND_HALF_DAY_ROUTES.map((route) => (
+            <div
+              key={route.name}
+              className="p-4 rounded-xl bg-white border border-neutral-300 flex flex-col justify-between gap-1.5"
+            >
+              <div>
+                <h4 className="text-base font-extrabold text-[#1a1a1a]">{route.name}</h4>
+                <p className="text-xs font-bold text-[#9c6600] mt-0.5">{route.stops}</p>
+              </div>
+              <p className="text-sm text-neutral-700 leading-snug mt-1">{route.note}</p>
+            </div>
+          ))}
+        </div>
+      </Surface>
+
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1 p-1 bg-neutral-100 rounded-lg border border-neutral-300 w-fit">
           {zones.map((z) => (
             <button
               key={z}
               type="button"
               onClick={() => setZone(z)}
-              className={`px-3.5 py-2 text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              className={`px-3 py-2 text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 zone === z
                   ? "bg-[#1a1a1a] text-white"
                   : "text-neutral-700 hover:text-[#1a1a1a]"
@@ -56,13 +114,13 @@ export const DestinationsModule: React.FC = () => {
           ))}
         </div>
 
-        <div className="relative w-full lg:w-80">
+        <div className="relative w-full xl:w-80 shrink-0">
           <Search className="w-4 h-4 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search islands or species..."
+            placeholder="Search islands, trails, or species..."
             className="w-full pl-9 pr-3 py-2.5 text-base bg-white border border-neutral-300 rounded-lg focus:outline-none focus:border-[#ffb519]"
           />
         </div>

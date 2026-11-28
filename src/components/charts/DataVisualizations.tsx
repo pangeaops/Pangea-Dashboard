@@ -328,47 +328,47 @@ export const FleetCapacityChart: React.FC<{
   );
 };
 
-// 4. Boat Activation Logic Interactive Visualizer
+// 4. Private Boat Sizing & Capacity Simulator
 export const BoatActivationVisualizer: React.FC = () => {
-  const [paxCount, setPaxCount] = useState(8);
+  const [paxCount, setPaxCount] = useState(6);
 
   const getRecommendation = (pax: number) => {
-    if (pax < 6) {
+    if (pax <= 6) {
       return {
-        status: "Hold / Private Upsell",
-        boat: "Below Min 6 Pax (FIT)",
-        note: "Shared (FIT) tours require at least 6 passengers to open. Pitch a Private Charter on La Veronica (32 ft) or combine with another group.",
+        status: "Standard Base Charter (1–6 Pax)",
+        boat: "La Veronica (32 ft) · Optional Pantera (4 max, Fishing)",
+        note: "Fits within the 6-pax Base Rate on La Veronica ($941.60 4h / $1,412.40 6h / $1,880 8h) or all 6-pax Base Day & Half-Day packages.",
         tierIndex: 0,
       };
     }
     if (pax <= 10) {
       return {
-        status: "Open Tour Confirmed",
-        boat: "La Veronica (32 ft) or Clear Boat",
-        note: "Optimal efficiency for 6–10 guests. Never promise a specific vessel name on FIT tickets.",
+        status: "Mid Base / Clear Boat Ready (7–10 Pax)",
+        boat: "La Veronica (Max 10) · Clear Boat (Base 8, Max 10)",
+        note: "Guests 7–10 apply the Extra Pax rate on 6-pax charters, or fit inside the Clear Boat's 8-pax base rate ($535–$642).",
         tierIndex: 1,
       };
     }
     if (pax <= 12) {
       return {
-        status: "Open Tour Confirmed",
+        status: "Step-Up Cruiser (11–12 Pax)",
         boat: "Sofia Anya (34 ft)",
-        note: "Mid-sized hull activated for 11–12 guests with bathroom, sound system & internet.",
+        note: "34 ft cruiser for up to 12 guests with bathroom, sound system & internet (Base 6 pax + extra guests).",
         tierIndex: 2,
       };
     }
     if (pax <= 14) {
       return {
-        status: "Open Tour Confirmed",
+        status: "Extended Cruiser (13–14 Pax)",
         boat: "La Beatriz (39 ft)",
-        note: "Stepped up to 39 ft capacity for 13–14 guests.",
+        note: "39 ft coastal cruiser built for 13–14 guests on full-day routes (Base 6 pax + extra guests).",
         tierIndex: 3,
       };
     }
     return {
-      status: "Large Group / Flagship",
+      status: "Large Group / Flagship (15–40 Pax)",
       boat: "Nana del Mar (Comfy) or Emilia del Mar (Party) · 46 ft",
-      note: "Flagship 40-pax capacity activated. Nana for families/elders; Emilia for younger/party groups (2027 base covers 10 pax).",
+      note: "Flagship 40-pax capacity activated. Nana for families/elders; Emilia for party groups (Base Rate covers up to 10 pax + $120/extra).",
       tierIndex: 4,
     };
   };
@@ -376,8 +376,8 @@ export const BoatActivationVisualizer: React.FC = () => {
   const rec = getRecommendation(paxCount);
 
   const brackets = [
-    { label: "1–5 Pax", sub: "Below FIT Min", active: rec.tierIndex === 0 },
-    { label: "6–10 Pax", sub: "La Veronica", active: rec.tierIndex === 1 },
+    { label: "1–6 Pax", sub: "La Veronica (Base 6)", active: rec.tierIndex === 0 },
+    { label: "7–10 Pax", sub: "Veronica / Clear Boat", active: rec.tierIndex === 1 },
     { label: "11–12 Pax", sub: "Sofia Anya", active: rec.tierIndex === 2 },
     { label: "13–14 Pax", sub: "La Beatriz", active: rec.tierIndex === 3 },
     { label: "15–40 Pax", sub: "Nana / Emilia", active: rec.tierIndex === 4 },
@@ -388,10 +388,10 @@ export const BoatActivationVisualizer: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
         <div>
           <h3 className="text-lg font-bold text-[#1a1a1a]">
-            Interactive Boat Activation Simulator
+            Interactive Boat Sizing Simulator
           </h3>
           <p className="text-sm text-neutral-600">
-            Adjust daily passenger count to see which vessel Operations activates for Shared (FIT) departures.
+            Adjust group size to select the optimal private hull and Base Rate tier.
           </p>
         </div>
         <div className="flex items-center gap-3 bg-neutral-50 border border-neutral-300 rounded-lg px-4 py-2.5">
@@ -406,7 +406,7 @@ export const BoatActivationVisualizer: React.FC = () => {
         max={40}
         value={paxCount}
         onChange={(e) => setPaxCount(Number(e.target.value))}
-        aria-label="Passenger count for boat activation"
+        aria-label="Passenger count for boat sizing"
         className="w-full accent-[#ffb519] cursor-pointer h-2.5 bg-neutral-200 rounded-lg"
       />
 

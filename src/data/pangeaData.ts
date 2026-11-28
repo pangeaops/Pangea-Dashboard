@@ -1,5 +1,5 @@
 export const INCLUSIONS_TEXT =
-  "Local Beers (Panama & Cristal), Assorted Drinks (Coca-Cola, Coke Zero, Ginger Ale, Tonic Water, Sparkling/Still Water), Fresh Fruits, and Caribbean Snacks (Empanadas filled with meat, pineapple, or plantain — Pati, Pinetart, Plantintart).";
+  "Local Beers (Panama & Cristal), Assorted Drinks (Coca-Cola, Coke Zero, Ginger Ale, Tonic Water, Sparkling/Still Water), Fresh Fruits, and Caribbean Snacks (Pati, Pinetart, Plantintart).";
 
 export const EXTERNAL_TOOLS = {
   bioCalendar: {
@@ -69,17 +69,17 @@ export const TOURISM_CONCEPTS: TourismConcept[] = [
   },
   {
     id: "rates",
-    title: "Understanding Rates",
+    title: "Understanding Base Rates",
     summary: "Rack Rate - Net Rate = Commission",
     content:
-      "RACK RATE: The public price. Never sell below this to a direct client. NET RATE: The price Pangea MUST receive. COMMISSION: The fee paid to the seller (Agency/Hotel). Formula: Rack Rate - Net Rate = Commission.",
+      "RACK RATE: The public base price for the boat/package. Never sell below this to a direct client. NET RATE: The base price Pangea MUST receive. COMMISSION: The fee paid to the seller (Agency/Hotel). Formula: Rack Rate - Net Rate = Commission.",
   },
   {
-    id: "fit-private",
-    title: "FIT vs. Private",
-    summary: "Shared ticket departures vs. full boat charters",
+    id: "private-charters",
+    title: "Base Charter Structure",
+    summary: "Private base capacity + extra guest surcharge",
     content:
-      "FIT (Flexible Independent Traveler): These are 'Open/Shared' tours. People buy a ticket and share the boat with strangers. Min 6 pax to operate (8 pax for Escudo FIT). PRIVATE: The client 'buys the boat'. Price is flat for the base pax (6, 8, or 10 depending on boat/tour). Guaranteed privacy and flexibility.",
+      "All manual tours and boat rentals operate on a flat BASE RATE covering the included guest tier (up to 4, 6, 8, or 10 passengers depending on vessel and experience). Additional passengers above the base count incur the published Extra Pax Rate.",
   },
 ];
 
@@ -234,27 +234,26 @@ Please complete the payment to confirm your booking (at least 48 hours prior to 
       context: "Send immediately after payment.",
       text: `Hola [Guest Name]! 🌊 This is [Staff Name] from Pangea Bocas.
 
-We are thrilled to confirm your adventure! 🚤
+We are thrilled to confirm your private adventure! 🚤
 
 📅 *Date:* [Date]
 ⏰ *Meeting Time:* [Time]
-📍 *Location:* Pangea Front Desk, Isla Colón
+📍 *Location:* Pangea Front Desk, Isla Colón (or Hotel Dock)
 🗺️ *Find us:* [Insert Google Maps Link]
 
 🎒 *Tour:* [Tour Name]
 
 ⚓ *Pick-up Policy:*
-• **Shared/Open Tours:** Meeting point is Pangea Office. Hotel pick-up has an extra charge.
-• **Private Tours:** Pick-up is INCLUDED. Please confirm your hotel dock.
+• Complimentary hotel dock pick-up is INCLUDED for private tours. Please confirm your dock location.
 
 ✅ *INCLUDED:* ${INCLUSIONS_TEXT}
 
-Please arrive 15 minutes early for check-in. Don't forget your sunscreen! ☀️`,
+Please be ready 15 minutes early for check-in. Don't forget your sunscreen! ☀️`,
     },
     {
       id: "wa-waiver",
       title: "4. Waiver & Manifest (Mandatory)",
-      context: "REQUIRED for Day Trips, Privates, Rentals & Fishing. Send after confirmation.",
+      context: "REQUIRED for Day Trips, Half Days, Rentals & Fishing. Send after confirmation.",
       text: `Order Confirmed! ✅
 
 To ensure a smooth departure with the Port Authority, please complete these two steps:
@@ -289,17 +288,17 @@ Safe travels and we hope to see you again! 💙`,
     {
       id: "wa-pricing",
       title: "Pricing Inquiry (General)",
-      context: "Reply to 'How much is the Zapatilla tour?'",
+      context: "Reply to 'How much is a tour or boat charter?'",
       text: `Hola! Thanks for reaching out to Pangea. 🌴
 
-For the [Tour Name], our rate is $[Rack Rate] per person.
+For [Tour Name], our private base rate is $[Rack Rate] (covers up to the base guest tier).
 
 This is a premium experience that includes:
 ✅ ${INCLUSIONS_TEXT}
-✅ Snorkel gear & towels
-✅ Captain & Guide
+✅ Snorkel gear & safety equipment
+✅ Certified Captain & Crew
 
-Would you like to book a shared tour or a private boat for your group? 🚤`,
+Would you like to reserve your preferred date and start time? 🚤`,
     },
     {
       id: "wa-weather",
@@ -333,27 +332,22 @@ Activity: [Tour Name]
 Date: [Date]
 Departure Time: [Time]
 Guests: [Number of Pax]
-Meeting Point: Pangea Front Desk, Isla Colón
+Pick-up: Complimentary dock pick-up included (or Pangea Front Desk, Isla Colón)
 Google Maps: [Insert Google Maps Link]
-
-PICK-UP INFORMATION
-----------------------------------------
-• Shared/Open Tours: Depart from Pangea Office. Hotel pick-up is available for an extra fee.
-• Private Tours: Complimentary pick-up included. Please confirm your dock location.
 
 INCLUDED IN YOUR EXPERIENCE
 ----------------------------------------
 • ${INCLUSIONS_TEXT}
-• Captain & Professional Guide
-• Snorkel Gear & Towels
-• Port Taxes & Insurance
+• Certified Captain & Crew
+• Snorkel Gear & Safety Equipment
+• Bathroom, Sound System, Freshwater Supply & Internet on board
 
 WHAT TO BRING
 ----------------------------------------
 • Swimwear & Change of clothes
-• Reef-safe Sunscreen
-• Hat and Sunglasses
-• Camera & Cash
+• Reef-safe Sunscreen, Hat, Repellent
+• Towels, Shoes & Camera
+• Cash
 
 CANCELLATION POLICY
 ----------------------------------------
@@ -396,7 +390,7 @@ Pangea Bocas`,
 
 Regarding your upcoming trip: [Tour Name] on [Date].
 
-To comply with Panamanian Port Authority regulations for Day Trips, Private Charters, Boat Rentals, and Fishing Trips, we require the following information for **EVERY** passenger on board prior to departure:
+To comply with Panamanian Port Authority regulations for Day Trips, Half Days, Boat Rentals, and Fishing Trips, we require the following information for **EVERY** passenger on board prior to departure:
 
 PASSENGER MANIFEST
 ----------------------------------------
@@ -424,22 +418,18 @@ Pangea Bocas`,
       subject: "Your Custom Quote: [Tour Name] with Pangea Bocas",
       body: `Dear [Guest Name],
 
-Thank you for your interest in exploring Bocas del Toro with Pangea! Based on your request, here is our proposal:
+Thank you for your interest in exploring Bocas del Toro with Pangea! Based on your request, here is our custom private proposal:
 
-OPTION 1: SHARED TOUR (FIT)
-Tour: [Tour Name]
-Rate: $[Rack Rate] per person
+EXPERIENCE PROPOSAL
+----------------------------------------
+Tour / Boat: [Tour Name]
+Base Rate: $[Rack Rate] (covers base guest capacity)
+*Additional guests above base tier: Extra pax rate applies
+
+Benefits: Flexible schedule, private boat, personalized music & route, certified crew, bathroom on board, freshwater supply, and internet.
 Includes: ${INCLUSIONS_TEXT}
 
-OPTION 2: PRIVATE CHARTER
-Boat: [Boat Name] (Private)
-Rate: $[Private Rate] (Up to 6 guests)
-*Extra guests: $[Extra Cost] pp
-Benefits: Flexible schedule, private boat, personalized music/vibes.
-
-Both options include our premium service, bathroom on board, and Starlink Wi-Fi.
-
-Which option do you prefer? Let me know and I can send the secure payment link!
+Let me know if you would like to confirm and I will send the secure payment link!
 
 Best,
 
@@ -452,122 +442,242 @@ Pangea Bocas`,
 export interface SalesPitch {
   id: string;
   title: string;
-  category: "Day Trip" | "Clear Boat" | "Fishing" | "Trails & Culture";
+  category:
+    | "Half Day (Rewind Bocas)"
+    | "Full Day & Expedition"
+    | "Specials & Romantic"
+    | "Trails & Culture"
+    | "Clear Boat & River"
+    | "Sportfishing"
+    | "Yacht & Cruise Support";
   stops: string;
+  schedule: string;
   hook: string;
   narrative: string;
   ecoHistory: string;
   wildlife: string;
+  highlights?: string[];
 }
 
 export const SALES_PITCHES: SalesPitch[] = [
+  // FIRST PIC: REWIND BOCAS (HALF DAYS)
+  {
+    id: "rewind-bocas-overview",
+    title: "Rewind Bocas — Half-Day Collection",
+    category: "Half Day (Rewind Bocas)",
+    stops: "4 Half-Day Routes: Zapatilla · Bocas Explorer · Bocas Seafari · Basti Town",
+    schedule: "9:00 AM – 2:00 PM · 5 Hours · Base Rate $1,300 (Up to 6 pax)",
+    hook: "Fast & convenient half-day trips without rushing through a fixed schedule.",
+    narrative:
+      "A selection of half-day experiences showcasing different sides of the archipelago — calm snorkeling areas, wildlife zones, scenic island routes, and laid-back beaches. Operated by experienced local crew focusing on comfort, flexibility, and giving guests time to enjoy each stop naturally. Choose: (1) Zapatilla Tour: Hollywood Starfish + Crawl Cay; (2) Bocas Explorer: Starfish Beach + Bird Island; (3) Bocas Seafari: Sloths + Snorkeling + Red Frog; (4) Basti Town Tour: Old Bank + Hospital Point + Red Frog.",
+    ecoHistory:
+      "Designed for travelers who want an easygoing way to experience the region in a few hours while seeing far more than a typical quick excursion.",
+    wildlife: "Red Cushion Starfish, Red-billed Tropicbirds, Three-toed Sloths, Reef Fish, Red Poison-Dart Frogs.",
+  },
+  {
+    id: "basti-town-tour",
+    title: "Basti Town Tour (Rewind Bocas)",
+    category: "Half Day (Rewind Bocas)",
+    stops: "Old Bank + Snorkel Hospital Point + Red Frog Beach",
+    schedule: "9:00 AM – 2:00 PM · 5 Hours · Base Rate $1,300 (Up to 6 pax)",
+    hook: "Caribbean Afro-Antillean culture, calypso rhythms, coral reefs, and Bastimentos beaches.",
+    narrative:
+      "A Caribbean cultural experience that takes you to Old Bank, one of the most picturesque towns in Bocas del Toro. Meet the locals and hear traditional calypso music, snorkel vibrant reefs at Hospital Point, and finish at Red Frog for beach time — an amazing way to explore Bastimentos.",
+    ecoHistory:
+      "Old Bank preserves authentic wooden Afro-Caribbean stilt architecture and calypso heritage, while Hospital Point protects lush coral walls beneath the historic 1900s United Fruit Company ruins.",
+    wildlife: "Strawberry Poison-Dart Frogs, Reef Fish, Coral Formations, Tropical Seabirds.",
+  },
   {
     id: "bocas-explorer",
-    title: "Bocas Explorer",
-    category: "Day Trip",
+    title: "Bocas Explorer (Full Day & VIP)",
+    category: "Full Day & Expedition",
     stops: "Playa Estrella, Isla Pájaro, La Piscina, Hospital Point",
-    hook: "A journey through time and tides.",
+    schedule: "9:00 AM · 8 Hours ($1,605) or VIP 6 Hours w/ Beach BBQ ($1,800)",
+    hook: "A journey through time and tides — the greatest hits of the archipelago.",
     narrative:
-      "This isn't just a tour; it's the 'greatest hits' of the archipelago. Available as Full Day (8 hrs, $1,605 private) or Half Day (5 hrs, $1,300 private). Add our VIP Private Beach BBQ option on the 6-hour Explorer VIP ($1,800).",
+      "We take guests from the northernmost cliffs of Bird Island down to the calm bays of Starfish Beach and the underwater reefs of Hospital Point. Upgrade to Bocas Explorer VIP (6 hrs, $1,800 base) for a Private Beach BBQ and curated beach activities.",
     ecoHistory:
-      "Hospital Point gets its name from the old United Fruit Company hospital (1900s). Bird Island is a protected sanctuary for the Red-billed Tropicbird.",
-    wildlife: "Starfish (Oreaster reticulatus), Tropicbirds, Frigatebirds, Reef Fish.",
+      "Hospital Point takes its name from the historic United Fruit Company hospital (1900s). Bird Island is Panama's premier nesting sanctuary for the Red-billed Tropicbird.",
+    wildlife: "Starfish (Oreaster reticulatus), Red-billed Tropicbirds, Frigatebirds, Reef Fish.",
   },
   {
     id: "snorkel-bocas",
-    title: "Snorkel Bocas",
-    category: "Day Trip",
-    stops: "Zapatilla, Dolphins, Cayo Coral & Hospital Point",
-    hook: "The underwater rainforest.",
+    title: "Snorkel Bocas & Bocas Seafari (Full Day)",
+    category: "Full Day & Expedition",
+    stops: "Snorkel: Zapatilla, Dolphins, Cayo Coral, Hospital Pt · Seafari: Sloths, Dolphins & Red Frog",
+    schedule: "9:00 AM · 8 Hours · Snorkel $1,552 / Seafari $1,766 (Add-on Zipline available)",
+    hook: "Immerse yourself in the underwater rainforest or jungle canopy.",
     narrative:
-      "Immerse yourself in the most vibrant ecosystems of the Caribbean. Full Day (8 hrs, $1,552 private) or Half Day Hollywood Starfish & Cayo Coral (5 hrs, $1,300 private). Optional Ziplining add-on ($60 pp).",
+      "Snorkel Bocas prioritizes reef clarity at Cayo Coral and Hospital Point alongside Zapatilla. Bocas Seafari transitions from wild dolphins in Dolphin Bay to sloths and Red Frog Beach — with an optional Red Frog Zipline add-on.",
     ecoHistory:
-      "Cayo Coral acts as a nursery for marine life. We practice 'Look but Don't Touch' to preserve delicate brain and elkhorn corals.",
-    wildlife: "Parrotfish, Lobsters, Spotted Eagle Rays, Brain Coral, Nurse Sharks.",
-  },
-  {
-    id: "bocas-seafari",
-    title: "Bocas Seafari (Red Frog VIP)",
-    category: "Day Trip",
-    stops: "Sloths, Dolphins & Red Frog Beach (Add-on: Zipline $60 pp)",
-    hook: "Jungle mystery meets luxury comfort.",
-    narrative:
-      "Start with wild dolphins in their natural habitat, spot sloths in the mangroves, and finish at Red Frog Beach. Available Full Day (8 hrs, $1,766) or Half Day (5 hrs, $1,300).",
-    ecoHistory:
-      "The Strawberry Poison-dart Frog (Oophaga pumilio) gets its toxicity from specific jungle ants. We strictly follow 'No Chase' rules in Dolphin Bay.",
-    wildlife: "Bottlenose Dolphins, Strawberry Poison-dart Frogs, Three-toed Sloths.",
+      "Cayo Coral acts as a vital marine nursery; we practice 'Look but Don't Touch' for corals and strict 'No Chase' neutral-engine rules around Dolphin Bay.",
+    wildlife: "Bottlenose Dolphins, Parrotfish, Lobsters, Spotted Eagle Rays, Nurse Sharks, Three-toed Sloths.",
   },
   {
     id: "escudo-veraguas",
     title: "Escudo de Veraguas Expedition",
-    category: "Day Trip",
-    stops: "Full Day Remote Island (8:00 AM · 8 hrs)",
+    category: "Full Day & Expedition",
+    stops: "Remote Caribbean Island · Transparent Mangroves & Primary Forest",
+    schedule: "8:00 AM · 8 Hours · Base Rate $3,250 (Up to 6 pax · Strictly 10% Commission)",
     hook: "A biological time capsule 9,000 years in the making.",
     narrative:
-      "Panama's most remote Caribbean jewel. Private Charter up to 6 pax ($3,250 Rack / $2,925 Net · Extra pax $220) or Per-Person FIT (Min 8 pax, $450 Rack / $405 Net). Note: Strictly 10% partner commission.",
+      "Panama's crown jewel expedition to an isolated island formed by rising sea levels 9,000 years ago. Private base rate covers up to 6 pax ($3,250 Rack / $2,925 Net; Extra pax $220). Note: Escudo strictly pays 10% partner commission.",
     ecoHistory:
-      "Home to the critically endangered Pygmy Sloth found nowhere else on Earth and transparent mangrove lagoons bordering Ngäbe-Buglé waters.",
+      "Home to the critically endangered Pygmy Sloth found nowhere else on Earth and crystal-clear mangrove lagoons bordering Ngäbe-Buglé waters.",
     wildlife: "Pygmy Sloth (Bradypus pygmaeus), Golden-collared Manakin, Snowy Egret.",
   },
-  {
-    id: "bocas-trails",
-    title: "Bocas Trails, Chocolate & Oreba",
-    category: "Trails & Culture",
-    stops: "Wonderland Trails, Finca Montezuma Cacao, Oreba Ngäbe Community",
-    hook: "Rainforest canopy, ancestral culture, and tree-to-truffle cacao.",
-    narrative:
-      "Combine guided jungle hikes in the Darklands with hands-on chocolate workshops ($1,750 Full Day; $1,320 Half Day) or cultural immersion led by the indigenous Ngäbe community ($1,200). Also ask about Monkey Adventure at Urraca Rescue Center + Zapatilla ($1,250).",
-    ecoHistory:
-      "Supports indigenous stewardship, cacao agroforestry, and primate rehabilitation at Urraca Rescue Center.",
-    wildlife: "Rescued Monkeys, Poison-dart Frogs, Toucans, Sloths.",
-  },
+  // PIC 2: THE ISLAND BAR CRAWL
   {
     id: "island-bar-crawl",
-    title: "Island Bar Crawl & Birthday Boat",
-    category: "Day Trip",
-    stops: "3 Island Bars + Welcome Shots / Birthday Cake & Champagne",
-    hook: "Good vibes on the water.",
+    title: "The Island Bar Crawl (The Bocas Style)",
+    category: "Specials & Romantic",
+    stops: "3 Islands & 4 Bars · Bastimentos, Isla Colón, Solarte, Carenero & Boya de Vida",
+    schedule: "4:00 PM / 4 Hours · Base Rate $1,200 (Up to 6 pax · Adults 18+)",
+    hook: "The Bocas style: 3 islands, 4 over-the-water bars, welcome shots & Drunken Pineapple.",
     narrative:
-      "Visit 3 iconic over-the-water island bars (3 hrs, 4:30 PM, $1,200 private up to 6 pax; Adults 18+). Or celebrate with the Bocas Birthday Boat Tour (4 hrs, up to 8 pax, cake & champagne included, $1,450).",
+      "Hop on a private boat with local guides to hit the best over-the-water bars across Bastimentos, Isla Colón, Solarte, Carenero, and the famous Boya de Vida. Perfect for birthdays, bachelorette parties, or friends. Covers all boat transport, a welcome shot, and our signature Drunken Pineapple, plus cold drinks, music, and dancing. Special drinks available at extra cost.",
     ecoHistory:
-      "Over-the-water Caribbean stilt architecture designed to minimize seabed disturbance.",
-    wildlife: "Spotted Eagle Rays gliding under floating decks at sunset.",
+      "Built on stilts over calm Caribbean waters using traditional island architecture.",
+    wildlife: "Spotted Eagle Rays gliding below over-the-water decks at sunset.",
+  },
+  // PIC 3: BOCAS BIRTHDAY
+  {
+    id: "bocas-birthday",
+    title: "Bocas Birthday (Private Celebration)",
+    category: "Specials & Romantic",
+    stops: "Fully Customizable Island-Hopping Route",
+    schedule: "Flexible Start · 4 Hours · Base Rate $1,450 (Up to 8 pax · Min 72h Notice)",
+    hook: "Custom playlist, champagne, birthday cake, and total control of your route.",
+    narrative:
+      "Celebrate on a private, fully customizable 4-hour boat trip in Bocas del Toro. Guests plug in their playlist and collaborate with our local captains on the route — whether a lively floating party or a relaxed afternoon anchored at a hidden beach. Includes a bottle of champagne, custom birthday cake, iced drinks, and fresh tropical fruit. IMPORTANT: Requires minimum 72 hours advance notice.",
+    ecoHistory:
+      "Customizable route across calm archipelago anchorages tailored to the group's celebration style.",
+    wildlife: "Dolphins, Starfish, and vibrant reef fish along chosen stops.",
+  },
+  // PIC 4: CRUISE IN LOVE
+  {
+    id: "cruise-in-love",
+    title: "Cruise in Love — Romantic Series",
+    category: "Specials & Romantic",
+    stops: "Private Beach Setup · OM Café · La Coralina · Dolphin Bay · Clear Boat",
+    schedule: "2 to 4 Hours · Standard $1,300 · Emerald $1,500 · Gold $1,600 · Sunset $1,200 · Clearly in Love $420",
+    hook: "Designed for marriage proposals, anniversaries, honeymoons, and unforgettable moments.",
+    narrative:
+      "Five curated romantic experiences: Standard Cruise (4h Boat + Beach Setup + Standard Picnic, $1,300); Emerald Cruise (4h + Beach Setup + 3-Course Dinner at OM Café, $1,500); Gold Cruise (4h + Beach Setup + 3-Course Dinner at La Coralina, $1,600); Sunset in Love (3h Dolphins + Sunset + Snorkel, $1,200); Clearly in Love (2h Clear Boat + Picnic Basket, $420). Picnic basket includes 2 cold cuts, 2 cheeses, tropical fruits, local Bocas chocolates, cold water/sodas, and sparkling wine or champagne. Special add-ons available upon request.",
+    ecoHistory:
+      "Private beaches and golden-hour Caribbean horizons curated for seamless milestone celebrations.",
+    wildlife: "Bottlenose Dolphins on Sunset in Love and nocturnal reef life under Clearly in Love.",
+  },
+  // PIC 5: MONKEY ADVENTURE
+  {
+    id: "monkey-adventure",
+    title: "Monkey Adventure (Urraca + Zapatilla + Crawl Cay)",
+    category: "Trails & Culture",
+    stops: "Urraca Monkey Rescue Center (Popa) + Cayos Zapatilla + Crawl Cay Snorkel",
+    schedule: "9:30 AM · 6 Hours · Base Rate $1,250 (Up to 6 pax)",
+    hook: "Over-water primate sanctuary, uninhabited marine park beaches, and tidal reef snorkeling.",
+    narrative:
+      "Begins southeast in mangrove systems near Popa Island with a guided visit to Urraca Monkey Rescue Center — an off-grid sanctuary built over the water on wooden platforms with custom transit tunnels allowing monkeys to forage naturally on an adjacent forested island. Continues east to Cayos Zapatilla in Bastimentos National Marine Park for ground exploration and swimming, then returns through the narrow Crawl Cay channel (5–15 ft depth) for final snorkeling.",
+    ecoHistory:
+      "Guest visits directly fund primate food, veterinary care, and enrichment while reinforcing that wild monkeys belong in nature, never as pets. Crawl Cay's tidal bottleneck supports dense hard corals, barrel sponges, and sea fans.",
+    wildlife: "Capuchins, Mantled Howlers, Geoffroy's Tamarins, Squirrel Monkeys, Parrotfish, Wrasse, Nurse Sharks.",
+  },
+  // PIC 6 & 7: BOCAS TRAILS & THE DARK LANDS
+  {
+    id: "bocas-trails-darklands",
+    title: "Bocas Trails & The Dark Lands (Montezuma + Wonderland)",
+    category: "Trails & Culture",
+    stops: "Tierra Oscura · Finca Montezuma Cacao (2.5h) & Wonderland Trails (2h)",
+    schedule: "7:30 AM · 1 Tour + Lunch (5 hrs, $1,320) or 2 Tours + Lunch (8 hrs, $1,750) · Local Lunch Included",
+    hook: "Hike and learn inside Bocas del Toro's untouched tropical rainforest.",
+    narrative:
+      "Takes guests off the boat into dense coastal rainforests (sun or rain). Choose 1 Tour + Lunch (7:30 AM–1 PM, 5 hrs, $1,320) or 2 Tours + Lunch (7:30 AM, 8 hrs, $1,750): (1) Montezuma Chocolate (2.5 hrs): 'Tree-to-Truffle' workshop in 60+ year wild cacao groves — taste fresh cacao pulp, witness cauliflory flowers pollinated by Chocolate Midges, and spot wild Vanilla vines. (2) Wonderland Trails (2 hrs): Guided trek through a private reserve in Tierra Oscura.",
+    ecoHistory:
+      "Features extraordinary rainforest ecology: 'Walking Palms' shifting toward sunlight, red 'Hot Lips' flowers, and the symbiotic defense between Cecropia trees and Azteca ants.",
+    wildlife: "Strawberry Poison-Dart Frog morphs, Three-Toed Sloths, Montezuma Oropendolas, Mantled Howler Monkeys, Keel-Billed Toucans.",
+  },
+  // PIC 8 & 9: NGÄBE-BUGLÉ TOUR (OREBA)
+  {
+    id: "ngabe-bugle-oreba",
+    title: "Ngäbe-Buglé Tour — Oreba Cooperative",
+    category: "Trails & Culture",
+    stops: "Bocas → Almirante Boat Transfer → Río Oeste → Oreba Indigenous Community",
+    schedule: "9:00 AM · 6 Hours · Tour + Traditional Lunch · Base Rate $1,200 (Up to 6 pax)",
+    hook: "Cultural immersion with ancestral cacao, medicinal plants, dance, and waterfall.",
+    narrative:
+      "Begins with a private boat transfer across the bay to Almirante, then private land transport into the hills of Río Oeste to Oreba. Led by local naturalists and cacao farmers through organic shade-grown cacao groves, guests learn growing, harvesting, fermenting, and roasting ('black gold'), native medicinal plants, and Ngäbere oral traditions. Culminates in a hands-on chocolate-making demonstration by Ngäbe women and a traditional farm-to-table lunch.",
+    ecoHistory:
+      "100% of proceeds from Oreba — a self-managed indigenous cooperative — go directly back into the village to fund education, healthcare, clean water initiatives, and sustainable farming, supporting Blue Economies and indigenous sovereignty.",
+    wildlife: "Sloths, Poison-Dart Frogs, Toucans, and rainforest birdlife.",
+  },
+  // PIC 10 & 11: RED FROG NATURE
+  {
+    id: "red-frog-nature",
+    title: "Red Frog Nature (Zipline + La Tierra del Encanto)",
+    category: "Trails & Culture",
+    stops: "Red Frog Zipline Canopy (~1h) + Coral Snorkel + La Tierra del Encanto Trails & Waterfall (~2.5–3h)",
+    schedule: "9:00 AM · 6 Hours · Tour + Fresh Local Lunch · Base Rate $1,200 (Up to 6 pax)",
+    hook: "Canopy ziplines, vibrant coral reefs, 35-acre private preserve, and Bocas' coldest waterfall.",
+    narrative:
+      "Private boat departure kicking off with Red Frog Zipline Canopy (~1 hour: 7 ziplines, 13 tree platforms, and a suspension bridge with certified guides, helmets, and harnesses; age & weight limits apply). Continues to a prime coral reef snorkel, then lands at La Tierra del Encanto's 35-acre private nature preserve for two easy trails (~2.5–3 hrs): 'Walk with Giants' (river trail under centuries-old rainforest trees and old-growth cacao) and 'Waterfall Hike' (rope bridge to a hidden cascade and freshwater swim), wrapping up with a fresh local lunch on the property.",
+    ecoHistory:
+      "Showcases the full biodiversity of Bastimentos National Marine Park from canopy treetops to coral reefs and primary freshwater watersheds.",
+    wildlife: "Red Poison-Dart Frogs (Oophaga pumilio), Three-Toed Sloths, White-faced Capuchin Monkeys, Toucans, Parrots.",
+  },
+  // PIC 12: RIVER SAFARI (CLEAR BOATS)
+  {
+    id: "river-safari-clear-boat",
+    title: "River Safari (Clear Boats · Birding, Manatees & Turtles)",
+    category: "Clear Boat & River",
+    stops: "Protected Bocas Wetlands & Isolated Freshwater River Channels",
+    schedule: "7:00 AM · 3 to 4 Hours · Done Entirely on Clear Boats · Base Rate $1,200",
+    hook: "700+ regional bird species, endangered West Indian manatees, and freshwater turtles.",
+    narrative:
+      "Operated entirely on our Clear Boats for a calm 3-to-4-hour morning journey down into the wilder, quieter river side of Bocas del Toro. Over 700 bird species are recorded in the region (130+ within these protected wetlands alone), alongside endangered West Indian manatees, freshwater turtles, and sloths. Drinks, fresh fruit, and snacks are provided on board.",
+    ecoHistory:
+      "Peak bird migration seasons run September–November and March–May, bringing massive waves of songbirds and raptors into this protected freshwater sanctuary.",
+    wildlife: "Endangered West Indian Manatees, Freshwater Turtles, Three-Toed Sloths, Raptors & Migratory Songbirds.",
   },
   {
-    id: "clear-sunset",
-    title: "Clear Boat: Coral Town & Sunset",
-    category: "Clear Boat",
-    stops: "360° Isla Colón Coastline & Sloth Sighting",
-    hook: "A window to the reef without getting wet.",
+    id: "clear-boat-coastal",
+    title: "Clear Boat: Coral Town, Sunset & Bioluminescence",
+    category: "Clear Boat & River",
+    stops: "360° Isla Colón Coastline & Mangrove Bio Lagoons",
+    schedule: "2 Hours · Private Base: Coral Town $590 · Sunset $535 · Bioluminescence $642 (Up to 8 pax)",
+    hook: "100% transparent hull viewing — dry reef cruising by day, glowing stardust at night.",
     narrative:
-      "Coral Town Cruise ($54 FIT / $590 Private up to 8 pax) or Sunset Sloth & Music Cruise ($50 FIT / $535 Private). Remember: ONLY Day Private Clear Boat tours can get into the water!",
+      "Private 2-hour Clear Boat charters up to 8 pax: Coral Town Cruise ($590), Sunset Sloth & Music Tour ($535), and Night Bioluminescence Tour ($642 — always verify New Moon / Low-Light windows on Bio Calendar). Operational rule: ONLY Day Private Clear Boat tours can enter the water.",
     ecoHistory:
-      "Observe shallow coral heads and turtle grass beds that protect Isla Colón from coastal erosion.",
-    wildlife: "Starfish, Needlefish, Snapper, Three-toed Sloths along the mangroves.",
+      "Bioluminescence is emitted by microscopic dinoflagellates in protected mangrove lagoons; coastal cruises highlight turtle grass beds and shallow coral heads.",
+    wildlife: "Dinoflagellate Bioluminescence, Starfish, Sloths, Snapper, Needlefish.",
   },
-  {
-    id: "clear-bio",
-    title: "Clear Boat: Bioluminescence",
-    category: "Clear Boat",
-    stops: "Mangrove Lagoons (Night · Check Bio Calendar)",
-    hook: "Glowing plankton beneath a 100% transparent hull.",
-    narrative:
-      "Night lagoon tour best operated during New Moon / Low-Light windows ($64 FIT / $642 Private up to 8 pax). Always verify moon visibility on the Bio Calendar before confirming!",
-    ecoHistory:
-      "Created by microscopic dinoflagellates that emit natural blue-green bioluminescence when disturbed.",
-    wildlife: "Glowing Plankton (Dinoflagellates), nocturnal lagoon fish.",
-  },
+  // SPORTFISHING
   {
     id: "fishing-pantera-grizzly",
     title: "Sportfishing: Pantera & Grizzly",
-    category: "Fishing",
+    category: "Sportfishing",
     stops: "Estuaries & Rivers (Pantera 27ft) · Offshore Reefs (Grizzly 35ft)",
+    schedule: "4 to 8 Hours · Pantera $710.70–$1,124.70 (4 pax) · Grizzly $1,618–$2,370.50 (Base 4, Max 8)",
     hook: "Agile jungle rivers or twin-350hp offshore pursuit.",
     narrative:
-      "Pantera 27ft (up to 4 pax, $710.70–$1,124.70) handles shallow estuaries and 5-hour Strike Missions. Grizzly 35ft Boston Whaler (base 4 pax, max 8 pax, $1,618–$2,370.50) runs offshore for Tuna, Wahoo, and Dorado.",
+      "Pantera 27ft (up to 4 pax) features a 10-inch shallow draft for jungle rivers and estuaries — recommend the 5-hour Strike Mission ($814.20). Grizzly 35ft Express Sportfish (twin 350 hp, Boston Whaler hull, tuna tower, full cabin & bathroom; base 4 pax, extra pax $50) tackles serious offshore action with fuel included.",
     ecoHistory:
-      "Best offshore seas Feb–May and Sep–Oct; heavy swells Dec–Jan. Flexible itineraries combine fishing with hidden snorkeling spots.",
+      "Best offshore conditions run Feb–May and Sep–Oct (calmest seas); heavy swells occur Dec–Jan. Mixed groups can combine fishing with secret snorkeling spots or waterfalls.",
     wildlife: "Snook, Snapper, Yellowfin Tuna, Wahoo, Dorado (Mahi Mahi).",
+  },
+  // PIC 13: YACHT & CRUISE SUPPORT SERVICES
+  {
+    id: "yacht-cruise-support",
+    title: "Yacht & Cruise Support Services",
+    category: "Yacht & Cruise Support",
+    stops: "Agency Clearance · Port Authorizations · VIP Passenger Logistics",
+    schedule: "Custom Schedule · Dedicated Operations & Marine Support",
+    hook: "The key to a worry-free haven — permits, navigation, and precision passenger flow.",
+    narrative:
+      "Comprehensive maritime agency and concierge logistics for visiting yachts and cruises. Agency Services cover Custom Route Planning, Permits & Clearance (port authorizations and crew/guest immigration formalities), and Navigation Support. Precision Passenger Services handle Docking Coordination, Boarding Management, and Luggage Handling so guests step effortlessly into their vacation.",
+    ecoHistory:
+      "Ensures full Panamanian Port Authority compliance and seamless marine routing across the Bocas del Toro archipelago.",
+    wildlife: "Supports multi-day private vessel itineraries across protected archipelago anchorages.",
   },
 ];
 
@@ -666,7 +776,7 @@ export const BOATS: Boat[] = [
     type: "Comfy Seats · Best for Families / Elders",
     capability: "Events",
     features: ["Comfy Cushion Seating", "Bathroom", "Sound System", "Freshwater Supply", "Internet"],
-    desc: "46 ft flagship with cushioned seating for up to 40 guests. 2027 base rate covers up to 10 pax.",
+    desc: "46 ft flagship with cushioned seating for up to 40 guests. Base rate covers up to 10 pax.",
   },
   {
     id: "emilia-del-mar",
@@ -685,7 +795,7 @@ export const BOATS: Boat[] = [
     type: "Plastic Seats · Best for Younger Groups / Party",
     capability: "Events",
     features: ["Party-Ready Deck", "Bathroom", "Sound System", "Freshwater Supply", "Internet"],
-    desc: "46 ft sister flagship configured for energetic groups and events. 2027 base rate covers up to 10 pax.",
+    desc: "46 ft sister flagship configured for energetic groups and events. Base rate covers up to 10 pax.",
   },
   {
     id: "valentina-support",
@@ -711,7 +821,7 @@ export const BOATS: Boat[] = [
     name: "Pangea Clear Boat",
     size: "25 ft",
     lengthFt: 25,
-    capacity: "10 Pax (Tour) / 8 Pax (Private)",
+    capacity: "8 Pax (Private Base)",
     maxPax: 10,
     hourlyRate: 235.0,
     rate4h: 590.0,
@@ -720,10 +830,10 @@ export const BOATS: Boat[] = [
     minHours: 2,
     basePax: 8,
     extraPaxPrice: 80,
-    type: "2-Hr Coral, Sunset & Bioluminescence",
+    type: "2-Hr Coral, Sunset, Bio & 3–4h River Safari",
     capability: "Clear Hull",
-    features: ["100% Transparent Hull", "Dry Underwater Viewing", "Night Bio Ready"],
-    desc: "25 ft transparent hull. Only DAY Private Clear Boat tours can get into the water (not shared options).",
+    features: ["100% Transparent Hull", "Dry Underwater Viewing", "Night Bio & River Ready"],
+    desc: "25 ft transparent hull. Only DAY Private Clear Boat tours can get into the water. Also powers the 7:00 AM River Safari.",
   },
   {
     id: "pantera-panga",
@@ -769,7 +879,14 @@ export interface Destination {
   id: string;
   name: string;
   tag: string;
-  zone: "Remote Reserve" | "National Park" | "Calm Lagoon" | "Open Ocean" | "Jungle & Surf";
+  zone:
+    | "Remote Reserve"
+    | "National Park"
+    | "Calm Lagoon"
+    | "Open Ocean"
+    | "Jungle & Surf"
+    | "Rainforest & Culture"
+    | "Wetlands & Sanctuary";
   desc: string;
   highlights: string[];
   fauna: { name: string; detail: string }[];
@@ -794,30 +911,43 @@ export const DESTINATIONS: Destination[] = [
       { name: "Snowy Egret", detail: "Often seen fishing in the shallow mangroves." },
     ],
     flora: "Unique mangrove forests that are transparent (no silt), primary rainforest with towering trees.",
-    talkingPoint: "2027 Rule: Escudo de Veraguas pays 10% partner commission ONLY ($3,250 Private / $450 FIT Min 8 pax). Respect local communities and never touch wildlife.",
+    talkingPoint: "Escudo de Veraguas is a private expedition ($3,250 Base up to 6 pax) and pays 10% partner commission ONLY. Respect local communities and never touch wildlife.",
   },
   {
     id: "zapatilla",
-    name: "Cayo Zapatilla (1 & 2)",
+    name: "Cayo Zapatilla (1 & 2) & Crawl Cay",
     tag: "National Marine Park",
     zone: "National Park",
-    desc: "Two uninhabited islands surrounded by a coral reef ring. Part of the Bastimentos National Marine Park.",
-    highlights: ["No buildings/infrastructure", "Pure white sand", "Turtle nesting sites"],
+    desc: "Two uninhabited islands surrounded by a coral reef ring inside Bastimentos National Marine Park, paired with Crawl Cay's tidal channel on half-day Rewind Bocas & Monkey Adventure routes.",
+    highlights: ["No buildings/infrastructure", "Pure white sand", "Crawl Cay hard corals (5–15 ft)", "Turtle nesting sites"],
     fauna: [
       { name: "Hawksbill Turtle", detail: "Critically endangered. Zapatilla is a key nesting site (May–Nov)." },
-      { name: "Leatherback Turtle", detail: "The largest sea turtle; occasionally nests here." },
-      { name: "Parrotfish", detail: "Critical for reef health; seen while snorkeling." },
+      { name: "Parrotfish, Wrasse & Nurse Sharks", detail: "Seen along Crawl Cay's tidal bottleneck among heavy hard corals, barrel sponges, and sea fans." },
     ],
     flora: "Coconut palms, Sea Grapes (Coccoloba uvifera), and Almond trees offering natural shade.",
-    talkingPoint: "These islands are locally known as the 'Footprint Islands' because legend says they were formed by the feet of God.",
+    talkingPoint: "Featured on Rewind Bocas Half-Day Zapatilla Tour (Hollywood Starfish + Crawl Cay) and Monkey Adventure.",
+  },
+  {
+    id: "old-bank-bastimentos",
+    name: "Old Bank (Bastimentos) & Hospital Point",
+    tag: "Culture & Coral",
+    zone: "Jungle & Surf",
+    desc: "Old Bank is one of the most picturesque Afro-Caribbean towns in Bocas del Toro, featured on the Rewind Bocas Half-Day Basti Town Tour alongside Hospital Point reef snorkeling and Red Frog Beach.",
+    highlights: ["Traditional calypso music", "Historic stilt town", "Hospital Point reef walls"],
+    fauna: [
+      { name: "Reef Fish & Moray Eels", detail: "Dense coral formations at Hospital Point beneath 1900s United Fruit Company ruins." },
+      { name: "Strawberry Poison-Dart Frog", detail: "Found inland along Bastimentos jungle paths." },
+    ],
+    flora: "Coastal palms, tropical ornamentals, and vibrant hard/soft reef corals.",
+    talkingPoint: "On Basti Town Tour (9 AM–2 PM), guests meet locals, hear calypso music, snorkel Hospital Point, and finish at Red Frog Beach.",
   },
   {
     id: "starfish-beach",
     name: "Starfish Beach (Playa Estrella)",
     tag: "Family Favorite",
     zone: "Calm Lagoon",
-    desc: "A lagoon-like beach on the leeward side of Isla Colón. Famous for its calm, shallow waters.",
-    highlights: ["Paddleboarding", "Local food shacks", "Shallow entry"],
+    desc: "A lagoon-like beach on the leeward side of Isla Colón. Famous for its calm, shallow waters and central to Rewind Bocas Half-Day Explorer & Zapatilla routes.",
+    highlights: ["Hollywood Starfish shallows", "Local food shacks", "Calm swimming"],
     fauna: [
       {
         name: "Red Cushion Sea Star (Oreaster reticulatus)",
@@ -833,61 +963,110 @@ export const DESTINATIONS: Destination[] = [
     name: "Bird Island (Isla Pájaro)",
     tag: "Audubon Paradise",
     zone: "Open Ocean",
-    desc: "A rocky formation in the open ocean. We do not dock; we circle to observe the nesting colonies.",
-    highlights: ["Dramatic cliffs", "Ocean swell", "Nesting birds"],
+    desc: "A dramatic rocky formation in the open ocean featured on Bocas Explorer (Full Day & Rewind Bocas Half Day). We circle the cliffs to observe nesting seabird colonies.",
+    highlights: ["Natural rock archways", "Ocean swell", "Nesting seabirds"],
     fauna: [
       {
         name: "Red-billed Tropicbird (Phaethon aethereus)",
         detail: "The STAR. Panama's only nesting site for this species. Look for the long tail streamers.",
       },
-      { name: "Brown Booby", detail: "Large seabirds often seen diving for fish." },
-      { name: "Magnificent Frigatebird", detail: "The 'pirates of the sky' with large wingspans." },
+      { name: "Brown Booby & Magnificent Frigatebird", detail: "Often seen diving for fish and riding coastal updrafts." },
     ],
     flora: "Hardy scrub vegetation clinging to cliffs, resistant to salt spray.",
-    talkingPoint: "This island is crucial for bird reproduction. The geology is spectacular—look for the natural archways.",
+    talkingPoint: "We never dock here; captains circle carefully so guests photograph the archways and nesting colonies safely.",
   },
   {
     id: "dolphin-bay",
     name: "Dolphin Bay (Bahía Delfines)",
     tag: "Lagoon Ecosystem",
     zone: "Calm Lagoon",
-    desc: "A calm bay surrounded by mangroves, acting as a nursery for marine life and a home for dolphins.",
-    highlights: ["Calm waters", "Jellyfish alley", "Mangrove tunnels"],
+    desc: "A calm bay surrounded by mangroves, acting as a nursery for marine life and a year-round home for resident dolphins.",
+    highlights: ["Calm waters", "Sunset in Love route", "Mangrove tunnels"],
     fauna: [
-      { name: "Bottlenose Dolphin", detail: "A semi-resident pod. They do not migrate, they live here year-round." },
+      { name: "Bottlenose Dolphin", detail: "A semi-resident pod. They do not migrate; they live here year-round." },
       { name: "Upside-down Jellyfish (Cassiopea)", detail: "Found on the muddy bottom, filtering water." },
     ],
     flora: "Red Mangroves (Rhizophora mangle) with prop roots that shelter juvenile fish.",
-    talkingPoint: "We follow strict 'No Chase' policies. We put the engine in neutral and let the dolphins come to us if they choose.",
+    talkingPoint: "Strict 'No Chase' policy: engines go in neutral and we let dolphins approach on their own terms.",
   },
   {
-    id: "red-frog",
-    name: "Red Frog Beach",
-    tag: "Jungle & Surf",
+    id: "red-frog-encanto",
+    name: "Red Frog Beach & La Tierra del Encanto",
+    tag: "Canopy & Waterfall",
     zone: "Jungle & Surf",
-    desc: "Located on Bastimentos. A surf beach backed by deep jungle. We access via the calm marina side.",
-    highlights: ["La Rosa Beach Club", "Surfing breaks", "Jungle trails"],
+    desc: "Bastimentos Island's premier jungle-meets-reef corridor: Red Frog Zipline Canopy (7 ziplines, 13 platforms, suspension bridge) and La Tierra del Encanto's 35-acre private preserve with Walk with Giants and Waterfall Hike.",
+    highlights: ["7 Ziplines & 13 platforms", "35-acre private preserve", "Coldest freshwater cascade in Bocas"],
     fauna: [
-      {
-        name: "Strawberry Poison-dart Frog (Oophaga pumilio)",
-        detail: "Tiny (fingernail size). The Bastimentos morph is typically red with black spots.",
-      },
-      { name: "Three-toed Sloth", detail: "Often seen in the Cecropia trees along the path." },
-      { name: "White-faced Capuchin Monkey", detail: "Intelligent and active in the canopy." },
+      { name: "Strawberry Poison-Dart Frog (Oophaga pumilio)", detail: "Red morphs with black spots; toxicity comes from native jungle ants." },
+      { name: "Three-Toed Sloth & White-Faced Capuchin", detail: "Spotted from both the canopy ziplines and river trails." },
     ],
-    flora: "Heliconias, Ginger flowers, and massive canopy trees.",
-    talkingPoint:
-      "While the frogs are 'poisonous', they lose toxicity in captivity because their poison comes from the ants they eat in this specific jungle.",
+    flora: "Old-growth cacao groves, centuries-old rainforest trees, Heliconias, and Ginger flowers.",
+    talkingPoint: "Ziplining has age and weight limitations. La Tierra del Encanto's hidden waterfall pool is the coldest, most refreshing freshwater swim in Bocas.",
+  },
+  {
+    id: "tierra-oscura-darklands",
+    name: "Tierra Oscura — The Dark Lands",
+    tag: "Cacao & Primary Jungle",
+    zone: "Rainforest & Culture",
+    desc: "Mainland/island lowland rainforest reserve hosting Finca Montezuma's 60+ year wild cacao agroforestry ('Tree-to-Truffle') and Wonderland Trails' immersive wildlife trek.",
+    highlights: ["Montezuma Chocolate Workshop (2.5h)", "Wonderland Trails (2h)", "Cauliflory cacao botany"],
+    fauna: [
+      { name: "Montezuma Oropendola & Keel-Billed Toucan", detail: "Iconic canopy calls overhead during cacao tastings and hikes." },
+      { name: "Chocolate Midge & Azteca Ants", detail: "Key pollinators of trunk-blooming cacao flowers and symbiotic defenders of Cecropia trees." },
+    ],
+    flora: "60+ year heritage cacao trees, wild Vanilla vines, Walking Palms, red Hot Lips flowers, and Cecropia trees.",
+    talkingPoint: "Great rain-or-shine alternative! Guests can book 1 Tour + Lunch (5 hrs) or both Montezuma + Wonderland + Lunch (8 hrs).",
+  },
+  {
+    id: "oreba-rio-oeste",
+    name: "Oreba Cooperative (Río Oeste)",
+    tag: "Indigenous Ngäbe Culture",
+    zone: "Rainforest & Culture",
+    desc: "Reached by private boat to Almirante and private land transport into Río Oeste. Oreba is a self-managed Ngäbe cooperative preserving Ngäbere language, cacao ('black gold'), and medicinal plants.",
+    highlights: ["100% proceeds stay in village", "Ngäbe women's chocolate demo", "Traditional farm-to-table lunch"],
+    fauna: [
+      { name: "Three-Toed Sloths & Toucans", detail: "Frequently spotted along the organic shade-grown cacao trail." },
+      { name: "Poison-Dart Frogs", detail: "Thriving in the pesticide-free hillside groves." },
+    ],
+    flora: "Organic shade-grown cacao ('black gold'), native food crops, and traditional medicinal rainforest plants.",
+    talkingPoint: "Every booking directly funds Oreba's local education, healthcare, clean water, and indigenous sovereignty.",
+  },
+  {
+    id: "urraca-monkey-island",
+    name: "Urraca Monkey Island (Near Popa)",
+    tag: "Primate Sanctuary",
+    zone: "Wetlands & Sanctuary",
+    desc: "Off-grid rescue sanctuary built directly over the mangrove waters near Popa Island, featuring custom-built transit tunnels so recovering primates forage naturally on an adjacent forested island.",
+    highlights: ["Over-water wooden platforms", "Custom primate transit tunnels", "Conservation education"],
+    fauna: [
+      { name: "Capuchins, Howlers, Geoffroy's Tamarins & Squirrel Monkeys", detail: "Rescued primates rehabilitated in natural mangrove-island habitat." },
+    ],
+    flora: "Dense coastal mangrove systems sheltering Southeast Popa waters.",
+    talkingPoint: "Guest visits fund food, veterinary care, and enclosure enrichment while promoting the vital rule: wild primates are never pets.",
+  },
+  {
+    id: "river-wetlands",
+    name: "Protected River Wetlands (River Safari)",
+    tag: "Birding & Manatees",
+    zone: "Wetlands & Sanctuary",
+    desc: "Calm, isolated freshwater river channels navigated exclusively by our silent-viewing Clear Boats at 7:00 AM.",
+    highlights: ["700+ regional bird species (130+ in wetlands)", "Peak migrations Sep–Nov & Mar–May", "Manatee sanctuary"],
+    fauna: [
+      { name: "West Indian Manatee", detail: "ENDANGERED. Protected freshwater sanctuary where manatees glide silently beneath Clear Boats." },
+      { name: "Freshwater Turtles, Raptors & Songbirds", detail: "Year-round birding with massive migratory waves in spring and autumn." },
+    ],
+    flora: "Freshwater wetland palms, riverine mangroves, and overhanging sloth-habitat trees.",
+    talkingPoint: "7:00 AM departure on Clear Boats only. Drinks, fresh fruit, and snacks are included onboard.",
   },
 ];
 
 export type RateCategory2027 =
   | "Boat Rentals"
-  | "Full Day & Escudo"
-  | "Half Day & Specials"
-  | "Romantic Cruises"
-  | "Bocas Trails"
-  | "Clear Boat"
+  | "Full Day & Expeditions"
+  | "Half Day (Rewind Bocas)"
+  | "Specials & Romantic"
+  | "Bocas Trails & Culture"
+  | "Clear Boat & River"
   | "Sportfishing"
   | "VIP & Transfers";
 
@@ -905,151 +1084,84 @@ export interface RateItem2027 {
 }
 
 export const RATES_2027: RateItem2027[] = [
-  // Boat Rentals (Page 5)
-  { id: "r27-veronica-4", name: "La Veronica 32ft (4 hrs)", category: "Boat Rentals", duration: "4 hrs", paxRule: "Up to 6 pax", rack: 941.6, net: 800.36, extraPax: 120, notes: "Extra hr $235.40 · Max 10 pax" },
-  { id: "r27-veronica-6", name: "La Veronica 32ft (6 hrs)", category: "Boat Rentals", duration: "6 hrs", paxRule: "Up to 6 pax", rack: 1412.4, net: 1200.54, extraPax: 120, notes: "Extra hr $235.40 · Max 10 pax" },
-  { id: "r27-veronica-8", name: "La Veronica 32ft (8 hrs)", category: "Boat Rentals", duration: "8 hrs", paxRule: "Up to 6 pax", rack: 1880.0, net: 1598.0, extraPax: 120, notes: "Extra hr $235.40 · Max 10 pax" },
-  { id: "r27-sofia-4", name: "Sofia Anya 34ft (4 hrs)", category: "Boat Rentals", duration: "4 hrs", paxRule: "Up to 6 pax", rack: 1028.0, net: 873.8, extraPax: 120, notes: "Extra hr $257.00 · Max 12 pax" },
-  { id: "r27-sofia-6", name: "Sofia Anya 34ft (6 hrs)", category: "Boat Rentals", duration: "6 hrs", paxRule: "Up to 6 pax", rack: 1542.0, net: 1310.7, extraPax: 120, notes: "Extra hr $257.00 · Max 12 pax" },
-  { id: "r27-sofia-8", name: "Sofia Anya 34ft (8 hrs)", category: "Boat Rentals", duration: "8 hrs", paxRule: "Up to 6 pax", rack: 2056.0, net: 1747.6, extraPax: 120, notes: "Extra hr $257.00 · Max 12 pax" },
-  { id: "r27-beatriz-4", name: "La Beatriz 39ft (4 hrs)", category: "Boat Rentals", duration: "4 hrs", paxRule: "Up to 6 pax", rack: 1368.0, net: 1162.8, extraPax: 120, notes: "Extra hr $342.00 · Max 14 pax" },
-  { id: "r27-beatriz-6", name: "La Beatriz 39ft (6 hrs)", category: "Boat Rentals", duration: "6 hrs", paxRule: "Up to 6 pax", rack: 2052.0, net: 1744.2, extraPax: 120, notes: "Extra hr $342.00 · Max 14 pax" },
-  { id: "r27-beatriz-8", name: "La Beatriz 39ft (8 hrs)", category: "Boat Rentals", duration: "8 hrs", paxRule: "Up to 6 pax", rack: 2736.0, net: 2325.6, extraPax: 120, notes: "Extra hr $342.00 · Max 14 pax" },
-  { id: "r27-nana-4", name: "Nana del Mar 46ft (4 hrs)", category: "Boat Rentals", duration: "4 hrs", paxRule: "Up to 10 pax", rack: 1880.0, net: 1598.0, extraPax: 120, notes: "Comfy seats (Families) · Extra hr $470" },
-  { id: "r27-nana-8", name: "Nana del Mar 46ft (8 hrs)", category: "Boat Rentals", duration: "8 hrs", paxRule: "Up to 10 pax", rack: 3760.0, net: 3196.0, extraPax: 120, notes: "Comfy seats (Families) · Max 40 pax" },
-  { id: "r27-emilia-4", name: "Emilia del Mar 46ft (4 hrs)", category: "Boat Rentals", duration: "4 hrs", paxRule: "Up to 10 pax", rack: 1880.0, net: 1598.0, extraPax: 120, notes: "Plastic seats (Party/Groups) · Extra hr $470" },
-  { id: "r27-emilia-8", name: "Emilia del Mar 46ft (8 hrs)", category: "Boat Rentals", duration: "8 hrs", paxRule: "Up to 10 pax", rack: 3760.0, net: 3196.0, extraPax: 120, notes: "Plastic seats (Party/Groups) · Max 40 pax" },
+  // Boat Rentals (Base Charter Rates)
+  { id: "r27-veronica-4", name: "La Veronica 32ft (4 hrs)", category: "Boat Rentals", duration: "4 hrs", paxRule: "Base 6 pax", rack: 941.6, net: 800.36, extraPax: 120, notes: "Extra hr $235.40 · Max 10 pax" },
+  { id: "r27-veronica-6", name: "La Veronica 32ft (6 hrs)", category: "Boat Rentals", duration: "6 hrs", paxRule: "Base 6 pax", rack: 1412.4, net: 1200.54, extraPax: 120, notes: "Extra hr $235.40 · Max 10 pax" },
+  { id: "r27-veronica-8", name: "La Veronica 32ft (8 hrs)", category: "Boat Rentals", duration: "8 hrs", paxRule: "Base 6 pax", rack: 1880.0, net: 1598.0, extraPax: 120, notes: "Extra hr $235.40 · Max 10 pax" },
+  { id: "r27-sofia-4", name: "Sofia Anya 34ft (4 hrs)", category: "Boat Rentals", duration: "4 hrs", paxRule: "Base 6 pax", rack: 1028.0, net: 873.8, extraPax: 120, notes: "Extra hr $257.00 · Max 12 pax" },
+  { id: "r27-sofia-6", name: "Sofia Anya 34ft (6 hrs)", category: "Boat Rentals", duration: "6 hrs", paxRule: "Base 6 pax", rack: 1542.0, net: 1310.7, extraPax: 120, notes: "Extra hr $257.00 · Max 12 pax" },
+  { id: "r27-sofia-8", name: "Sofia Anya 34ft (8 hrs)", category: "Boat Rentals", duration: "8 hrs", paxRule: "Base 6 pax", rack: 2056.0, net: 1747.6, extraPax: 120, notes: "Extra hr $257.00 · Max 12 pax" },
+  { id: "r27-beatriz-4", name: "La Beatriz 39ft (4 hrs)", category: "Boat Rentals", duration: "4 hrs", paxRule: "Base 6 pax", rack: 1368.0, net: 1162.8, extraPax: 120, notes: "Extra hr $342.00 · Max 14 pax" },
+  { id: "r27-beatriz-6", name: "La Beatriz 39ft (6 hrs)", category: "Boat Rentals", duration: "6 hrs", paxRule: "Base 6 pax", rack: 2052.0, net: 1744.2, extraPax: 120, notes: "Extra hr $342.00 · Max 14 pax" },
+  { id: "r27-beatriz-8", name: "La Beatriz 39ft (8 hrs)", category: "Boat Rentals", duration: "8 hrs", paxRule: "Base 6 pax", rack: 2736.0, net: 2325.6, extraPax: 120, notes: "Extra hr $342.00 · Max 14 pax" },
+  { id: "r27-nana-4", name: "Nana del Mar 46ft (4 hrs)", category: "Boat Rentals", duration: "4 hrs", paxRule: "Base 10 pax", rack: 1880.0, net: 1598.0, extraPax: 120, notes: "Comfy seats (Families) · Extra hr $470" },
+  { id: "r27-nana-8", name: "Nana del Mar 46ft (8 hrs)", category: "Boat Rentals", duration: "8 hrs", paxRule: "Base 10 pax", rack: 3760.0, net: 3196.0, extraPax: 120, notes: "Comfy seats (Families) · Max 40 pax" },
+  { id: "r27-emilia-4", name: "Emilia del Mar 46ft (4 hrs)", category: "Boat Rentals", duration: "4 hrs", paxRule: "Base 10 pax", rack: 1880.0, net: 1598.0, extraPax: 120, notes: "Plastic seats (Party/Groups) · Extra hr $470" },
+  { id: "r27-emilia-8", name: "Emilia del Mar 46ft (8 hrs)", category: "Boat Rentals", duration: "8 hrs", paxRule: "Base 10 pax", rack: 3760.0, net: 3196.0, extraPax: 120, notes: "Plastic seats (Party/Groups) · Max 40 pax" },
   { id: "r27-valentina-4", name: "Valentina Support Boat (4 hrs)", category: "Boat Rentals", duration: "4 hrs", paxRule: "Beach Setup", rack: 350.0, net: 297.5, notes: "Chairs, umbrellas, kayaks & SUPs · Extra hr $87.50" },
   { id: "r27-valentina-8", name: "Valentina Support Boat (8 hrs)", category: "Boat Rentals", duration: "8 hrs", paxRule: "Beach Setup", rack: 700.0, net: 595.0, notes: "Full day beach setup + water toys" },
 
-  // Full Day & Escudo (Page 6)
-  { id: "r27-escudo-priv", name: "Escudo de Veraguas (Private)", category: "Full Day & Escudo", duration: "8 hrs", paxRule: "Up to 6 pax", rack: 3250.0, net: 2925.0, extraPax: 220, notes: "8:00 AM · STRICTLY 10% Commission", commissionCap10: true },
-  { id: "r27-escudo-fit", name: "Escudo de Veraguas (Per Person)", category: "Full Day & Escudo", duration: "8 hrs", paxRule: "Min 8 pax", rack: 450.0, net: 405.0, notes: "8:00 AM · STRICTLY 10% Commission", commissionCap10: true },
-  { id: "r27-snorkel-fd", name: "Snorkel Bocas (Full Day)", category: "Full Day & Escudo", duration: "8 hrs", paxRule: "Up to 6 pax", rack: 1552.0, net: 1319.2, extraPax: 120, notes: "Zapatilla, Dolphins, Cayo Coral, Hospital Pt · +Zipline $60pp" },
-  { id: "r27-explorer-fd", name: "Bocas Explorer (Full Day)", category: "Full Day & Escudo", duration: "8 hrs", paxRule: "Up to 6 pax", rack: 1605.0, net: 1364.25, extraPax: 120, notes: "Playa Estrella, Bird Island, La Piscina, Hospital Pt" },
-  { id: "r27-explorer-vip", name: "Bocas Explorer VIP", category: "Full Day & Escudo", duration: "6 hrs", paxRule: "Up to 6 pax", rack: 1800.0, net: 1530.0, extraPax: 120, notes: "Estrella, Bird Island, Private Beach BBQ & Activities" },
-  { id: "r27-seafari-fd", name: "Bocas Seafari (Full Day)", category: "Full Day & Escudo", duration: "8 hrs", paxRule: "Up to 6 pax", rack: 1766.0, net: 1501.1, extraPax: 120, notes: "Sloths, Dolphins & Red Frog Beach · +Zipline $60pp" },
+  // Full Day & Expeditions (Base Rates Only)
+  { id: "r27-escudo-priv", name: "Escudo de Veraguas", category: "Full Day & Expeditions", duration: "8 hrs", paxRule: "Base 6 pax", rack: 3250.0, net: 2925.0, extraPax: 220, notes: "8:00 AM · STRICTLY 10% Commission", commissionCap10: true },
+  { id: "r27-snorkel-fd", name: "Snorkel Bocas (Full Day)", category: "Full Day & Expeditions", duration: "8 hrs", paxRule: "Base 6 pax", rack: 1552.0, net: 1319.2, extraPax: 120, notes: "Zapatilla, Dolphins, Cayo Coral, Hospital Pt · +Zipline $60 extra" },
+  { id: "r27-explorer-fd", name: "Bocas Explorer (Full Day)", category: "Full Day & Expeditions", duration: "8 hrs", paxRule: "Base 6 pax", rack: 1605.0, net: 1364.25, extraPax: 120, notes: "Playa Estrella, Bird Island, La Piscina, Hospital Pt" },
+  { id: "r27-explorer-vip", name: "Bocas Explorer VIP", category: "Full Day & Expeditions", duration: "6 hrs", paxRule: "Base 6 pax", rack: 1800.0, net: 1530.0, extraPax: 120, notes: "Estrella, Bird Island, Private Beach BBQ & Activities" },
+  { id: "r27-seafari-fd", name: "Bocas Seafari (Full Day)", category: "Full Day & Expeditions", duration: "8 hrs", paxRule: "Base 6 pax", rack: 1766.0, net: 1501.1, extraPax: 120, notes: "Sloths, Dolphins & Red Frog Beach · +Zipline $60 extra" },
 
-  // Half Day & Specials (Page 7)
-  { id: "r27-hd-snorkel", name: "Snorkel Bocas (Half Day)", category: "Half Day & Specials", duration: "5 hrs", paxRule: "Up to 6 pax", rack: 1300.0, net: 1105.0, extraPax: 120, notes: "Hollywood Starfish & Snorkel Cayo Coral" },
-  { id: "r27-hd-explorer", name: "Bocas Explorer (Half Day)", category: "Half Day & Specials", duration: "5 hrs", paxRule: "Up to 6 pax", rack: 1300.0, net: 1105.0, extraPax: 120, notes: "Playa Estrella + Isla Pájaro" },
-  { id: "r27-hd-basti", name: "Basti Town Tour (Half Day)", category: "Half Day & Specials", duration: "5 hrs", paxRule: "Up to 6 pax", rack: 1300.0, net: 1105.0, extraPax: 120, notes: "Old Bank + Snorkel Hospital Point + Red Frog" },
-  { id: "r27-hd-seafari", name: "Bocas Seafari (Half Day)", category: "Half Day & Specials", duration: "5 hrs", paxRule: "Up to 6 pax", rack: 1300.0, net: 1105.0, extraPax: 120, notes: "Sloths + Snorkeling + Red Frog" },
-  { id: "r27-barcrawl", name: "Island Bar Crawl (Private)", category: "Half Day & Specials", duration: "3 hrs", paxRule: "Up to 6 pax", rack: 1200.0, net: 1020.0, extraPax: 120, notes: "4:30 PM · 3 Island Bars + Drinks + Welcome Shots" },
-  { id: "r27-birthday", name: "Bocas Birthday Boat Tour", category: "Half Day & Specials", duration: "4 hrs", paxRule: "Up to 8 pax", rack: 1450.0, net: 1232.5, extraPax: 120, notes: "9 AM / 2 PM · Personalized Tour + Cake + Champagne" },
+  // Half Day (Rewind Bocas — 9 AM - 2 PM)
+  { id: "r27-hd-zapatilla", name: "Rewind Bocas: Zapatilla Tour", category: "Half Day (Rewind Bocas)", duration: "5 hrs", paxRule: "Base 6 pax", rack: 1300.0, net: 1105.0, extraPax: 120, notes: "9 AM–2 PM · Hollywood Starfish + Crawl Cay" },
+  { id: "r27-hd-explorer", name: "Rewind Bocas: Bocas Explorer", category: "Half Day (Rewind Bocas)", duration: "5 hrs", paxRule: "Base 6 pax", rack: 1300.0, net: 1105.0, extraPax: 120, notes: "9 AM–2 PM · Starfish Beach + Bird Island" },
+  { id: "r27-hd-basti", name: "Rewind Bocas: Basti Town Tour", category: "Half Day (Rewind Bocas)", duration: "5 hrs", paxRule: "Base 6 pax", rack: 1300.0, net: 1105.0, extraPax: 120, notes: "9 AM–2 PM · Old Bank + Snorkel Hospital Point + Red Frog" },
+  { id: "r27-hd-seafari", name: "Rewind Bocas: Bocas Seafari", category: "Half Day (Rewind Bocas)", duration: "5 hrs", paxRule: "Base 6 pax", rack: 1300.0, net: 1105.0, extraPax: 120, notes: "9 AM–2 PM · Sloths + Snorkeling + Red Frog" },
 
-  // Romantic Cruises (Page 7)
-  { id: "r27-rom-std", name: "Standard Cruise (Cruise in Love)", category: "Romantic Cruises", duration: "4 hrs", paxRule: "Couple / Private", rack: 1300.0, net: 1105.0, notes: "Beach Setup + Picnic Estándar (charcuterie, chocolates, sparkling wine)" },
-  { id: "r27-rom-emerald", name: "Emerald Cruise (Cruise in Love)", category: "Romantic Cruises", duration: "4 hrs", paxRule: "Couple / Private", rack: 1500.0, net: 1275.0, notes: "Beach Setup + 3-Course Dinner at OM Cafe" },
-  { id: "r27-rom-gold", name: "Gold Cruise (Cruise in Love)", category: "Romantic Cruises", duration: "4 hrs", paxRule: "Couple / Private", rack: 1600.0, net: 1360.0, notes: "Beach Setup + 3-Course Dinner at La Coralina" },
-  { id: "r27-rom-sunset", name: "Sunset in Love", category: "Romantic Cruises", duration: "3 hrs", paxRule: "Couple / Private", rack: 1200.0, net: 1020.0, notes: "3:00 PM · Dolphins + Sunset Tour" },
-  { id: "r27-rom-clear", name: "Clearly in Love", category: "Romantic Cruises", duration: "2 hrs", paxRule: "Couple / Private", rack: 420.0, net: 357.0, notes: "Clear Boat Tour + Picnic Basket" },
+  // Specials & Romantic
+  { id: "r27-barcrawl", name: "The Island Bar Crawl", category: "Specials & Romantic", duration: "4 hrs", paxRule: "Base 6 pax", rack: 1200.0, net: 1020.0, extraPax: 120, notes: "4:00 PM · 3 Islands & 4 Bars + Welcome Shot + Drunken Pineapple" },
+  { id: "r27-birthday", name: "Bocas Birthday Boat Tour", category: "Specials & Romantic", duration: "4 hrs", paxRule: "Base 8 pax", rack: 1450.0, net: 1232.5, extraPax: 120, notes: "Flexible · Cake + Champagne · Min 72h Notice Required" },
+  { id: "r27-rom-std", name: "Cruise in Love: Standard Cruise", category: "Specials & Romantic", duration: "4 hrs", paxRule: "Base Private", rack: 1300.0, net: 1105.0, notes: "Beach Setup + Picnic Estándar (cold cuts, cheeses, chocolates, champagne)" },
+  { id: "r27-rom-emerald", name: "Cruise in Love: Emerald Cruise", category: "Specials & Romantic", duration: "4 hrs", paxRule: "Base Private", rack: 1500.0, net: 1275.0, notes: "Beach Setup + 3-Course Dinner at OM Café" },
+  { id: "r27-rom-gold", name: "Cruise in Love: Gold Cruise", category: "Specials & Romantic", duration: "4 hrs", paxRule: "Base Private", rack: 1600.0, net: 1360.0, notes: "Beach Setup + 3-Course Dinner at La Coralina" },
+  { id: "r27-rom-sunset", name: "Cruise in Love: Sunset in Love", category: "Specials & Romantic", duration: "3 hrs", paxRule: "Base Private", rack: 1200.0, net: 1020.0, notes: "Dolphins + Sunset Tour + Snorkel" },
+  { id: "r27-rom-clear", name: "Cruise in Love: Clearly in Love", category: "Specials & Romantic", duration: "2 hrs", paxRule: "Base Private", rack: 420.0, net: 357.0, notes: "Clear Boat Tour + Standard Picnic Basket" },
 
-  // Bocas Trails & Monkey Adventure (Page 8)
-  { id: "r27-trails-fd", name: "Bocas Trails Full Day", category: "Bocas Trails", duration: "8 hrs", paxRule: "Up to 6 pax", rack: 1750.0, net: 1487.5, extraPax: 140, notes: "8:00 AM · Wonderland Trails + Local Lunch + Montezuma Chocolate" },
-  { id: "r27-trails-choc", name: "Bocas Trails Chocolate Tour (Half Day)", category: "Bocas Trails", duration: "5 hrs", paxRule: "Up to 6 pax", rack: 1320.0, net: 1122.0, extraPax: 120, notes: "8 AM / 1 PM · Finca Montezuma 'Tree to Truffle' Workshop" },
-  { id: "r27-trails-wonder", name: "Wonderland Trails Trek (Half Day)", category: "Bocas Trails", duration: "5 hrs", paxRule: "Up to 6 pax", rack: 1320.0, net: 1122.0, extraPax: 120, notes: "8 AM / 1 PM · Guided Caribbean jungle trek" },
-  { id: "r27-trails-oreba", name: "Bocas Trails Oreba Experience", category: "Bocas Trails", duration: "5–6 hrs", paxRule: "Up to 6 pax", rack: 1200.0, net: 1020.0, extraPax: 120, notes: "8 AM / 1 PM · Guided by indigenous Ngäbe community" },
-  { id: "r27-trails-redfrog", name: "Bocas Trails Red Frog Tour", category: "Bocas Trails", duration: "6 hrs", paxRule: "Up to 6 pax", rack: 1200.0, net: 1020.0, extraPax: 120, notes: "9:30 AM · Canopy, Tierra Encanto & Reef Snorkel" },
-  { id: "r27-trails-river", name: "Bocas River Safari", category: "Bocas Trails", duration: "5–6 hrs", paxRule: "Up to 6 pax", rack: 1200.0, net: 1020.0, extraPax: 120, notes: "8 AM / 1 PM · River & cultural ecological tour" },
-  { id: "r27-monkey", name: "Monkey Adventure", category: "Bocas Trails", duration: "5–6 hrs", paxRule: "Up to 6 pax", rack: 1250.0, net: 1062.5, extraPax: 120, notes: "8:00 AM · Urraca Rescue Center + Zapatilla + Cayo Coral" },
+  // Bocas Trails & Culture
+  { id: "r27-trails-fd", name: "The Dark Lands: 2 Tours + Lunch (Full Day)", category: "Bocas Trails & Culture", duration: "8 hrs", paxRule: "Base 6 pax", rack: 1750.0, net: 1487.5, extraPax: 140, notes: "7:30 AM · Wonderland Trails + Local Lunch + Montezuma Chocolate" },
+  { id: "r27-trails-choc", name: "The Dark Lands: Montezuma Chocolate", category: "Bocas Trails & Culture", duration: "5 hrs", paxRule: "Base 6 pax", rack: 1320.0, net: 1122.0, extraPax: 120, notes: "7:30 AM–1 PM · Finca Montezuma 'Tree-to-Truffle' + Lunch" },
+  { id: "r27-trails-wonder", name: "The Dark Lands: Wonderland Trails", category: "Bocas Trails & Culture", duration: "5 hrs", paxRule: "Base 6 pax", rack: 1320.0, net: 1122.0, extraPax: 120, notes: "7:30 AM–1 PM · Guided Tierra Oscura Trek + Lunch" },
+  { id: "r27-trails-oreba", name: "Ngäbe-Buglé Tour (Oreba Cooperative)", category: "Bocas Trails & Culture", duration: "6 hrs", paxRule: "Base 6 pax", rack: 1200.0, net: 1020.0, extraPax: 120, notes: "9:00 AM · Boat to Almirante + Río Oeste + Chocolate + Traditional Lunch" },
+  { id: "r27-trails-redfrog", name: "Red Frog Nature (Zipline + Tierra del Encanto)", category: "Bocas Trails & Culture", duration: "6 hrs", paxRule: "Base 6 pax", rack: 1200.0, net: 1020.0, extraPax: 120, notes: "9:00 AM · Zipline + Reef Snorkel + Waterfall + Lunch" },
+  { id: "r27-monkey", name: "Monkey Adventure (Urraca + Zapatilla + Crawl Cay)", category: "Bocas Trails & Culture", duration: "6 hrs", paxRule: "Base 6 pax", rack: 1250.0, net: 1062.5, extraPax: 120, notes: "9:30 AM · Urraca Rescue Center + Zapatilla + Crawl Cay Snorkel" },
 
-  // Clear Boat (Page 10)
-  { id: "r27-cb-sh-coral", name: "Clear Boat: Coral Town Cruise (Shared)", category: "Clear Boat", duration: "2 hrs", paxRule: "Min 6 / Max 10", rack: 54.0, net: 45.9, notes: "9 AM / 11 AM / 1 PM / 3 PM · No swimming on shared" },
-  { id: "r27-cb-sh-sunset", name: "Clear Boat: Sunset Tour (Shared)", category: "Clear Boat", duration: "2 hrs", paxRule: "Min 6 / Max 10", rack: 50.0, net: 42.5, notes: "5 PM / 5:30 PM · Sloths + Sunset & Music" },
-  { id: "r27-cb-sh-bio", name: "Clear Boat: Bioluminescence (Shared)", category: "Clear Boat", duration: "2 hrs", paxRule: "Min 6 / Max 10", rack: 64.0, net: 54.4, notes: "Check Bio Calendar · New Moon / Low Light" },
-  { id: "r27-cb-pr-coral", name: "Clear Boat: Coral Town Cruise (Private)", category: "Clear Boat", duration: "2 hrs", paxRule: "Up to 8 pax", rack: 590.0, net: 502.0, extraPax: 80, notes: "Flexible start · Swimming allowed (Day Private only)" },
-  { id: "r27-cb-pr-sunset", name: "Clear Boat: Sunset Tour (Private)", category: "Clear Boat", duration: "2 hrs", paxRule: "Up to 8 pax", rack: 535.0, net: 455.0, extraPax: 80, notes: "5 PM / 5:30 PM · Sloth sighting & music" },
-  { id: "r27-cb-pr-bio", name: "Clear Boat: Bioluminescence (Private)", category: "Clear Boat", duration: "2 hrs", paxRule: "Up to 8 pax", rack: 642.0, net: 546.0, extraPax: 80, notes: "Check Bio Calendar · Night lagoon tour" },
+  // Clear Boat & River (Base Private Rates Only)
+  { id: "r27-river-safari", name: "River Safari (Clear Boat · Birding & Manatees)", category: "Clear Boat & River", duration: "3–4 hrs", paxRule: "Base 6 pax", rack: 1200.0, net: 1020.0, extraPax: 120, notes: "7:00 AM · Protected Wetlands · Drinks, Fruit & Snacks" },
+  { id: "r27-cb-pr-coral", name: "Clear Boat: Coral Town Cruise", category: "Clear Boat & River", duration: "2 hrs", paxRule: "Base 8 pax", rack: 590.0, net: 502.0, extraPax: 80, notes: "Flexible start · Swimming allowed (Day Private only)" },
+  { id: "r27-cb-pr-sunset", name: "Clear Boat: Sunset Tour", category: "Clear Boat & River", duration: "2 hrs", paxRule: "Base 8 pax", rack: 535.0, net: 455.0, extraPax: 80, notes: "5 PM / 5:30 PM · Sloth sighting & music" },
+  { id: "r27-cb-pr-bio", name: "Clear Boat: Bioluminescence Tour", category: "Clear Boat & River", duration: "2 hrs", paxRule: "Base 8 pax", rack: 642.0, net: 546.0, extraPax: 80, notes: "Check Bio Calendar · Night mangrove lagoon tour" },
 
-  // Sportfishing (Page 11)
-  { id: "r27-pantera-4", name: "Pantera 27ft Panga (4 hrs)", category: "Sportfishing", duration: "4 hrs", paxRule: "Up to 4 pax", rack: 710.7, net: 604.1, notes: "140 hp Suzuki · Jungle rivers & estuaries" },
-  { id: "r27-pantera-5", name: "Pantera 27ft Panga (5h Strike Mission)", category: "Sportfishing", duration: "5 hrs", paxRule: "Up to 4 pax", rack: 814.2, net: 692.07, notes: "Recommended balance of travel & fishing" },
-  { id: "r27-pantera-8", name: "Pantera 27ft Panga (8 hrs Full Day)", category: "Sportfishing", duration: "8 hrs", paxRule: "Up to 4 pax", rack: 1124.7, net: 956.0, notes: "Full day estuary & nearshore fishing" },
-  { id: "r27-grizzly-4", name: "Grizzly 35ft Sportfish (4 hrs)", category: "Sportfishing", duration: "4 hrs", paxRule: "Up to 4 pax (Max 8)", rack: 1618.0, net: 1375.3, extraPax: 50, notes: "Twin 350 hp · Fuel included · Extra pax $50" },
-  { id: "r27-grizzly-6", name: "Grizzly 35ft Sportfish (6 hrs)", category: "Sportfishing", duration: "6 hrs", paxRule: "Up to 4 pax (Max 8)", rack: 1960.0, net: 1666.0, extraPax: 50, notes: "Tuna tower, outriggers, full cabin" },
-  { id: "r27-grizzly-8", name: "Grizzly 35ft Sportfish (8 hrs Full Day)", category: "Sportfishing", duration: "8 hrs", paxRule: "Up to 4 pax (Max 8)", rack: 2370.5, net: 2014.93, extraPax: 50, notes: "Best offshore season: Feb–May & Sep–Oct" },
+  // Sportfishing (Base Rates Only)
+  { id: "r27-pantera-4", name: "Pantera 27ft Panga (4 hrs)", category: "Sportfishing", duration: "4 hrs", paxRule: "Base 4 pax", rack: 710.7, net: 604.1, notes: "140 hp Suzuki · Jungle rivers & estuaries" },
+  { id: "r27-pantera-5", name: "Pantera 27ft Panga (5h Strike Mission)", category: "Sportfishing", duration: "5 hrs", paxRule: "Base 4 pax", rack: 814.2, net: 692.07, notes: "Recommended balance of travel & fishing" },
+  { id: "r27-pantera-8", name: "Pantera 27ft Panga (8 hrs Full Day)", category: "Sportfishing", duration: "8 hrs", paxRule: "Base 4 pax", rack: 1124.7, net: 956.0, notes: "Full day estuary & nearshore fishing" },
+  { id: "r27-grizzly-4", name: "Grizzly 35ft Sportfish (4 hrs)", category: "Sportfishing", duration: "4 hrs", paxRule: "Base 4 pax", rack: 1618.0, net: 1375.3, extraPax: 50, notes: "Twin 350 hp · Fuel included · Max 8 pax" },
+  { id: "r27-grizzly-6", name: "Grizzly 35ft Sportfish (6 hrs)", category: "Sportfishing", duration: "6 hrs", paxRule: "Base 4 pax", rack: 1960.0, net: 1666.0, extraPax: 50, notes: "Tuna tower, outriggers, full cabin · Max 8 pax" },
+  { id: "r27-grizzly-8", name: "Grizzly 35ft Sportfish (8 hrs Full Day)", category: "Sportfishing", duration: "8 hrs", paxRule: "Base 4 pax", rack: 2370.5, net: 2014.93, extraPax: 50, notes: "Best offshore season: Feb–May & Sep–Oct" },
 
-  // VIP & Transfers (Page 12)
-  { id: "r27-tr-almirante", name: "Boat Transfer: Isla Colón – Almirante", category: "VIP & Transfers", duration: "Transfer", paxRule: "Min 2 pax", rack: 74.75, net: 74.75, notes: "Per person · Zones near Isla Colón & Almirante" },
-  { id: "r27-tr-town", name: "Ground Taxi: Near Bocas Town", category: "VIP & Transfers", duration: "One way", paxRule: "Max 5 pax", rack: 25.0, net: 25.0, notes: "Private taxi near Bocas center" },
-  { id: "r27-tr-bluff", name: "Ground Taxi: Bluff / Drago / Remote", category: "VIP & Transfers", duration: "One way", paxRule: "Max 5 pax", rack: 60.0, net: 60.0, notes: "Range $45 – $60 depending on zone" },
-  { id: "r27-add-guide-fd", name: "Private Bilingual Guide (Full Day)", category: "VIP & Transfers", duration: "Full Day", paxRule: "Add-on", rack: 160.0, net: 160.0, notes: "Half day option: $100" },
-  { id: "r27-add-kayak", name: "Kayak & SUP Add-on", category: "VIP & Transfers", duration: "During tour", paxRule: "Per person", rack: 25.0, net: 25.0, notes: "Add transparent kayak or SUP during tour" },
-  { id: "r27-vip-chef", name: "Pangea VIP: Private Chef", category: "VIP & Transfers", duration: "Half/Full Day", paxRule: "VIP Add-on", rack: 700.0, net: 700.0, notes: "Range $300 – $700 personalized menu" },
-  { id: "r27-vip-photo", name: "Pangea VIP: Photographer / Videographer", category: "VIP & Transfers", duration: "Half/Full Day", paxRule: "VIP Add-on", rack: 500.0, net: 500.0, notes: "Range $200 – $500 pro content" },
-  { id: "r27-vip-butler", name: "Pangea VIP: Butler / Concierge", category: "VIP & Transfers", duration: "Half/Full Day", paxRule: "VIP Add-on", rack: 400.0, net: 400.0, notes: "Range $150 – $400 onboard assistance" },
-  { id: "r27-vip-bartender", name: "Pangea VIP: Mixology Bartender", category: "VIP & Transfers", duration: "Half/Full Day", paxRule: "VIP Add-on", rack: 220.0, net: 220.0, notes: "Range $140 – $220 onboard mixology" },
-  { id: "r27-vip-paramedic", name: "Pangea VIP: Dedicated Paramedic", category: "VIP & Transfers", duration: "4–6 hrs", paxRule: "VIP Add-on", rack: 170.0, net: 170.0, notes: "4–6 hrs medical safety coverage" },
-  { id: "r27-vip-nanny", name: "Pangea VIP: Certified Nanny", category: "VIP & Transfers", duration: "Tour", paxRule: "VIP Add-on", rack: 140.0, net: 140.0, notes: "Certified childcare onboard" },
-  { id: "r27-vip-lifeguard", name: "Pangea VIP: Lifeguard / Aquatic Safety", category: "VIP & Transfers", duration: "4–6 hrs", paxRule: "VIP Add-on", rack: 120.0, net: 120.0, notes: "Recommended for kids or high-activity groups" },
+  // VIP & Transfers (Base Service Rates)
+  { id: "r27-tr-town", name: "Ground Taxi: Near Bocas Town", category: "VIP & Transfers", duration: "One way", paxRule: "Base (Max 5 pax)", rack: 25.0, net: 25.0, notes: "Private taxi near Bocas center" },
+  { id: "r27-tr-bluff", name: "Ground Taxi: Bluff / Drago / Remote", category: "VIP & Transfers", duration: "One way", paxRule: "Base (Max 5 pax)", rack: 60.0, net: 60.0, notes: "Range $45 – $60 depending on zone" },
+  { id: "r27-support-arch-hd", name: "Support Boat: Archipelago Half Day", category: "VIP & Transfers", duration: "Half Day", paxRule: "Base Boat", rack: 350.0, net: 350.0, notes: "Zapatilla as farthest point" },
+  { id: "r27-support-arch-fd", name: "Support Boat: Archipelago Full Day", category: "VIP & Transfers", duration: "Full Day", paxRule: "Base Boat", rack: 600.0, net: 600.0, notes: "Zapatilla as farthest point" },
+  { id: "r27-support-escudo", name: "Support Boat: Tiburón / Escudo Full Day", category: "VIP & Transfers", duration: "Full Day", paxRule: "Base Boat", rack: 750.0, net: 750.0, notes: "Full day expedition support" },
+  { id: "r27-add-guide-hd", name: "Private Bilingual Guide (Half Day)", category: "VIP & Transfers", duration: "Half Day", paxRule: "Base Add-on", rack: 100.0, net: 100.0, notes: "Dedicated certified guide" },
+  { id: "r27-add-guide-fd", name: "Private Bilingual Guide (Full Day)", category: "VIP & Transfers", duration: "Full Day", paxRule: "Base Add-on", rack: 160.0, net: 160.0, notes: "Dedicated certified guide" },
+  { id: "r27-vip-chef", name: "Pangea VIP: Private Chef", category: "VIP & Transfers", duration: "Half/Full Day", paxRule: "Base Add-on", rack: 700.0, net: 700.0, notes: "Range $300 – $700 personalized menu" },
+  { id: "r27-vip-photo", name: "Pangea VIP: Photographer / Videographer", category: "VIP & Transfers", duration: "Half/Full Day", paxRule: "Base Add-on", rack: 500.0, net: 500.0, notes: "Range $200 – $500 pro content" },
+  { id: "r27-vip-butler", name: "Pangea VIP: Butler / Concierge", category: "VIP & Transfers", duration: "Half/Full Day", paxRule: "Base Add-on", rack: 400.0, net: 400.0, notes: "Range $150 – $400 onboard assistance" },
+  { id: "r27-vip-bartender", name: "Pangea VIP: Mixology Bartender", category: "VIP & Transfers", duration: "Half/Full Day", paxRule: "Base Add-on", rack: 220.0, net: 220.0, notes: "Range $140 – $220 onboard mixology" },
+  { id: "r27-vip-spa", name: "Pangea VIP: On-Site Massage / Spa", category: "VIP & Transfers", duration: "Half/Full Day", paxRule: "Base Add-on", rack: 200.0, net: 200.0, notes: "Range $160 – $200 subject to boat/beach space" },
+  { id: "r27-vip-paramedic", name: "Pangea VIP: Dedicated Paramedic", category: "VIP & Transfers", duration: "4–6 hrs", paxRule: "Base Add-on", rack: 170.0, net: 170.0, notes: "4–6 hrs medical safety coverage" },
+  { id: "r27-vip-nanny", name: "Pangea VIP: Certified Nanny", category: "VIP & Transfers", duration: "Tour", paxRule: "Base Add-on", rack: 140.0, net: 140.0, notes: "Certified childcare onboard" },
+  { id: "r27-vip-lifeguard", name: "Pangea VIP: Lifeguard / Aquatic Safety", category: "VIP & Transfers", duration: "4–6 hrs", paxRule: "Base Add-on", rack: 120.0, net: 120.0, notes: "Recommended for kids or high-activity groups" },
 ];
-
-export interface PricingProduct {
-  id: string;
-  name: string;
-  rack: number;
-  category: "Day Trip (FIT)" | "Clear Boat (FIT)" | "Private Charter" | "Private Clear Boat" | "Boat Rental" | "Fishing";
-  details: string;
-}
-
-export interface GroupPricingItem {
-  id: string;
-  name: string;
-  rack: number;
-  groupRate: number;
-  partnerNet: number;
-}
-
-export const PRICING_DATA: {
-  shared: PricingProduct[];
-  privates: PricingProduct[];
-  rentals: PricingProduct[];
-  fishing: PricingProduct[];
-  groups: GroupPricingItem[];
-} = {
-  shared: [
-    { id: "sh-explorer", name: "Bocas Explorer", rack: 203, category: "Day Trip (FIT)", details: "Min 6 Pax to Open" },
-    { id: "sh-beach", name: "Bocas Beach Day", rack: 254, category: "Day Trip (FIT)", details: "Min 6 Pax to Open" },
-    { id: "sh-snorkel", name: "Snorkel Bocas", rack: 171, category: "Day Trip (FIT)", details: "Min 6 Pax to Open" },
-    { id: "sh-redfrog", name: "Red Frog VIP", rack: 192, category: "Day Trip (FIT)", details: "Min 6 Pax to Open" },
-    { id: "sh-barcrawl", name: "Island Bar Crawl", rack: 64.2, category: "Day Trip (FIT)", details: "Min 6 Pax to Open" },
-    { id: "sh-cb-sunset", name: "Clear Boat: Sunset/Town", rack: 54, category: "Clear Boat (FIT)", details: "Min 6 Pax to Open" },
-    { id: "sh-cb-bio", name: "Clear Boat: Bio", rack: 64.2, category: "Clear Boat (FIT)", details: "Min 6 Pax to Open" },
-  ],
-  privates: [
-    { id: "pr-explorer", name: "Bocas Explorer (Private)", rack: 1605, category: "Private Charter", details: "Base 6 Pax" },
-    { id: "pr-beach", name: "Bocas Beach Day (Private)", rack: 1819, category: "Private Charter", details: "Base 6 Pax" },
-    { id: "pr-snorkel", name: "Snorkel Bocas (Private)", rack: 1552, category: "Private Charter", details: "Base 6 Pax" },
-    { id: "pr-redfrog", name: "Red Frog VIP (Private)", rack: 1766, category: "Private Charter", details: "Base 6 Pax" },
-    { id: "pr-barcrawl", name: "Island Bar Crawl (Private)", rack: 642, category: "Private Charter", details: "Base 5 Pax" },
-    { id: "pr-cb-sunset", name: "Clear Boat: Sunset/Town (Private)", rack: 535, category: "Private Clear Boat", details: "Flat Rate" },
-    { id: "pr-cb-bio", name: "Clear Boat: Bio (Private)", rack: 642, category: "Private Clear Boat", details: "Flat Rate" },
-  ],
-  rentals: [
-    { id: "rn-clear", name: "Clear Boat 25ft", rack: 235, category: "Boat Rental", details: "Per Hour (Min 2h)" },
-    { id: "rn-veronica", name: "La Veronica 32ft", rack: 235.4, category: "Boat Rental", details: "Per Hour (Min 4h)" },
-    { id: "rn-sofia", name: "Sofia Anya 34ft", rack: 257, category: "Boat Rental", details: "Per Hour (Min 4h)" },
-    { id: "rn-beatriz", name: "La Beatriz 39ft", rack: 342, category: "Boat Rental", details: "Per Hour (Min 4h)" },
-    { id: "rn-nana", name: "Nana del Mar 46ft", rack: 470, category: "Boat Rental", details: "Per Hour (Min 4h)" },
-    { id: "rn-emilia", name: "Emilia del Mar 46ft", rack: 470, category: "Boat Rental", details: "Per Hour (Min 4h)" },
-  ],
-  fishing: [
-    { id: "fi-in-half", name: "Inshore Half Day (4hrs)", rack: 1712, category: "Fishing", details: "Max 6 Pax" },
-    { id: "fi-in-full", name: "Inshore Full Day (8hrs)", rack: 2461, category: "Fishing", details: "Max 6 Pax" },
-    { id: "fi-off-half", name: "Offshore Half Day (4hrs)", rack: 1926, category: "Fishing", details: "Max 6 Pax" },
-    { id: "fi-off-full", name: "Offshore Full Day (8hrs)", rack: 2782, category: "Fishing", details: "Max 6 Pax" },
-  ],
-  groups: [
-    { id: "gr-explorer", name: "Bocas Explorer", rack: 203, groupRate: 182, partnerNet: 162 },
-    { id: "gr-beach", name: "Bocas Beach Day", rack: 254, groupRate: 228, partnerNet: 203 },
-    { id: "gr-snorkel", name: "Snorkel Bocas", rack: 171, groupRate: 154, partnerNet: 137 },
-    { id: "gr-redfrog", name: "Red Frog VIP", rack: 192, groupRate: 173, partnerNet: 154 },
-    { id: "gr-barcrawl", name: "Island Bar Crawl", rack: 64.2, groupRate: 58, partnerNet: 51 },
-    { id: "gr-cb-sunset", name: "Clear Boat: Sunset/Town", rack: 54, groupRate: 49, partnerNet: 42 },
-    { id: "gr-cb-bio", name: "Clear Boat: Bio", rack: 64.2, groupRate: 58, partnerNet: 51 },
-  ],
-};
 
 export const EOD_PROTOCOL_ITEMS = [
   { id: "eod-report", label: "Send 'Upcoming Reservations Report' for tomorrow" },
